@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cellfie</title>
+<meta name="claude:search" content="Cellfie, a trilingual biology study blog (German, English, Persian) where a biosciences student writes up one research paper per exam topic in her own words, with redrawn diagrams, full citations, personal opinion and notes on where the topic came up in exams and lectures. Readers switch language at the top; Persian reads right to left. The first sample article explains the Meselson-Stahl experiment on DNA replication.">
+<meta name="description" content="Cellfie: Biologie-Paper verständlich erklärt, auf Deutsch, Englisch und Persisch. Ein Lernjournal aus dem Biowissenschaften-Studium an der Universität Heidelberg. Biology papers explained in German, English and Persian.">
+<meta name="author" content="Negar Cheraghsahar">
+<meta property="og:title" content="Cellfie: biology papers explained in German, English and Persian">
+<meta property="og:description" content="One exciting research paper for every exam topic, explained in my own words with redrawn figures and full sources.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cellfie-bio.github.io/">
+<link rel="canonical" href="https://cellfie-bio.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170b22);--ink:light-dark(#1d1026,#f3ecf8);--soft:light-dark(#5d4f68,#c3b5cf);
+--plum:#2b1240;--lilac:light-dark(#efe7f7,#2a1a3a);--line:light-dark(#e3d9ec,#3a2a4a);
+--coral:#ff5d3d;--heavy:light-dark(#2b1240,#c9a9ee);--light:light-dark(#ffb4a3,#ff8a70);--hyb:light-dark(#8a4fc4,#a77ee0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+html[lang=fa] body{font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.95}
+html{scroll-padding-top:80px}
+a{color:inherit}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+html[lang=fa] h1,html[lang=fa] h2,html[lang=fa] h3{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:700;line-height:1.4}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--plum);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font:600 22px Newsreader,Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+html[lang=fa] .logo{font-family:Vazirmatn,sans-serif;font-weight:700}
+.mainnav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{text-decoration:none;opacity:.85;padding:10px 4px}nav a:hover{opacity:1}
+.mainnav a[aria-current=page]{opacity:1;box-shadow:inset 0 -3px 0 var(--coral)}
+@media(max-width:700px){header .wrap{padding-block:6px}.mainnav{order:3;width:100%;font-size:15px}}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:g}
+.guide li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.guide li b{display:block;font-size:18px;margin-bottom:4px}
+.guide li::before{counter-increment:g;content:counter(g);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;margin-bottom:10px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.cat{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+a.cat:hover{border-color:var(--coral)}
+.cat h3{font-size:22px;margin-bottom:6px}
+.cat .meta{margin-top:8px}
+.cat.empty{opacity:.6}
+.page{padding-block:44px 64px}
+.page h1{font-size:clamp(32px,4.6vw,48px);margin-bottom:14px}
+.page .intro{font-size:18px;color:var(--soft);max-width:40em;margin-bottom:28px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.ph{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--soft);font-style:italic}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:0}
+.info dt{font-weight:600}.info dd{margin:0}
+.byline{display:flex;gap:14px;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.byline .av{width:48px;height:48px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font:600 20px Newsreader,serif;flex:none}
+:root[data-theme=dark] .byline .av{background:var(--coral)}
+.langs{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.langs button{background:none;border:0;color:#fff;font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--coral)}
+.langs button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{background:var(--plum);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:48px 56px}
+.hero h1{font-size:clamp(34px,5.4vw,54px)}
+.hero p{font-size:18px;color:#e6d9f2;max-width:34em}
+.hero svg{width:100%;height:auto;max-height:360px}
+.kicker{color:#ffb4a3;font-weight:600;margin-bottom:10px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:32px}.hero svg{max-height:220px}}
+section.band{padding-block:48px}
+section.band.alt{background:var(--lilac)}
+.band h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.card{display:block;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card:hover{border-color:var(--coral)}
+.card .thumb{background:var(--plum);padding:18px}
+.card .body{padding:18px 20px 22px}
+.card h3{font-size:24px;margin:6px 0 8px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--coral)}
+.meta{font-size:14px;color:var(--soft)}
+.topics{display:flex;flex-wrap:wrap;gap:10px}
+.topics span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--bg);font-size:15px}
+.topics span.on{border-color:var(--coral);color:var(--coral);font-weight:600}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+.about p{max-width:36em}
+/* article */
+.ahead{background:var(--plum);color:#fff}
+.ahead .wrap{padding-block:36px 44px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:860px){.ahead .wrap{grid-template-columns:minmax(0,1fr)}}
+.ahead h1{font-size:clamp(32px,4.8vw,50px);margin:8px 0 14px}
+.ahead p.lead{font-size:18.5px;color:#e6d9f2}
+.ahead .meta{color:#cdbbe0}
+.back{color:#ffb4a3;text-decoration:none;font-weight:600;display:inline-block;padding:8px 0}
+.figbox{background:#fff;color:#1d1026;border-radius:16px;padding:14px}
+.figbox svg{width:100%;height:auto;display:block}
+.figcap{font-size:13.5px;color:#cdbbe0;margin-top:8px}
+.toc{border-bottom:1px solid var(--line);background:var(--bg)}
+.toc .wrap{display:flex;gap:22px;padding-block:10px}
+.toc a{text-decoration:none;color:var(--soft);font-size:15px;white-space:nowrap;padding:8px 0;flex:none}
+.toc a:hover{color:var(--coral)}
+.scroll{overflow-x:auto}
+article.wrap{display:grid;grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:48px;padding-block:40px 64px}
+@media(max-width:980px){article.wrap{grid-template-columns:minmax(0,1fr)}}
+article h2{font-size:30px;margin:40px 0 12px}
+article h2:first-child{margin-top:0}
+article p{margin:0 0 14px}
+.steps{display:grid;gap:10px;margin:18px 0 22px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--lilac);border-radius:12px;padding:12px 14px}
+.steps li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:700}
+:root[data-theme=dark] .steps li::before{background:var(--coral)}
+.steps b{display:block}
+.fig{margin:22px 0 26px;border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;color:#1d1026}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:14px;color:#5d4f68;margin-top:8px}
+aside .box{border-radius:16px;padding:20px 22px;margin-bottom:20px;border:1px solid var(--line)}
+aside .box h3{font-size:22px;margin-bottom:10px}
+aside .note{border:2px dashed var(--coral)}
+aside .note dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px}
+aside .note dt{font-weight:600}
+aside .note dd{margin:0;color:var(--soft)}
+aside .draft{font-size:13px;color:var(--coral);font-weight:600;margin-top:12px}
+aside .src{background:var(--lilac);border:0}
+aside .src p{font-size:15px;margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--coral);color:#fff;text-decoration:none;font-weight:600}
+@media(min-width:981px){aside{position:sticky;top:90px;align-self:start}}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:6px}
+.key i{display:inline-block;width:22px;height:8px;border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+footer{background:var(--plum);color:#cdbbe0;font-size:14px}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#start"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 2c0 7 12 7 12 11S7 17 7 24M19 2c0 7-12 7-12 11s12 4 12 11" fill="none" stroke="#ff5d3d" stroke-width="2.4" stroke-linecap="round"/></svg><span id="brand">Cellfie</span></a>
+  <nav class="mainnav"><a href="#start" data-n="nav"></a><a href="#themen" data-n="navT"></a><a href="#ueber-mich" data-n="navA"></a><a href="#kontakt" data-n="navC"></a></nav>
+  <div class="langs" role="group" aria-label="Sprache / Language / زبان">
+    <button data-l="de" aria-pressed="true">DE</button><button data-l="en" aria-pressed="false">EN</button><button data-l="fa" aria-pressed="false">فا</button>
+  </div>
+</div></header>
+<main id="app"><div class="wrap" style="padding:48px 20px">Cellfie</div></main>
+<footer><div class="wrap"><span id="foot1"></span><span id="foot2"></span></div></footer>
+
+<script>
+{
+const UI={
+de:{brand:'Cellfie',nav:'Artikel',navT:'Themen',navA:'Über mich',navC:'Kontakt',guideT:'Neu hier? So findest du dich zurecht',guide:[['Thema wählen','Unter „Themen“ sind alle Artikel nach Fachgebiet sortiert.'],['Artikel lesen','Jeder Artikel erklärt ein Paper Schritt für Schritt, mit eigenen Abbildungen.'],['Weiterlesen','Am Ende stehen die vollständige Quelle und meine Meinung.']],catsT:'Alle Themen',catsI:'Die Artikel sind nach den Fachgebieten meines Studiums sortiert. Neue Themen kommen mit jeder Klausur dazu.',soon:'bald',nArt:'Artikel',allT:'Alle Themen',by:'Geschrieben von',role:'Biowissenschaften, Universität Heidelberg',aboutI:'Wer hinter diesem Journal steht.',ph:'Wird bald ergänzt.',contactT:'Kontakt',contactI:'Fragen, Hinweise auf spannende Paper oder Korrekturen? Ich freue mich über Nachrichten.',mail:'E-Mail',uni:'Universität',insta:'Instagram',addr:'Universität Heidelberg<br>Fakultät für Biowissenschaften<br>69120 Heidelberg, Deutschland',mailSoon:'folgt in Kürze',kicker:'Biowissenschaften · Universität Heidelberg',
+ heroT:'Ein Paper für jedes Prüfungsthema',
+ heroP:'Während ich für meine Klausuren lerne, suche ich zu jedem Thema eine spannende Originalarbeit und erkläre sie hier in eigenen Worten: mit neu gezeichneten Abbildungen, vollständiger Quelle, meiner Meinung und dem Ort, an dem mir das Thema im Studium begegnet ist.',
+ topics:'Themen',latest:'Artikel',read:'Lesen',min:'Min. Lesezeit',
+ aboutT:'Über dieses Journal',
+ aboutP:['Jeder Artikel gehört zu einem Thema aus meinem Studium der Biowissenschaften. Ich fasse nicht einfach den Abstract zusammen, sondern erkläre Frage, Idee, Experiment und Ergebnis so, dass man die Studie wirklich versteht.',
+  'Alle Texte sind in eigenen Worten geschrieben, alle Abbildungen sind neu gezeichnet. Die Originalquelle steht immer vollständig mit Link dabei.'],
+ back:'← Alle Artikel',toc:'Inhalt',noteT:'Wo mir das begegnet ist',exam:'Klausur',course:'Vorlesung',when:'Semester',
+ blank:'wird noch ergänzt',draft:'Entwurf: diese Notizen trage ich selbst ein.',opT:'Meine Meinung',
+ srcT:'Quelle',srcBtn:'Originalarbeit öffnen',srcNote:'Zusammenfassung in eigenen Worten. Abbildungen sind eigene, vereinfachte Neuzeichnungen und keine Kopien aus dem Paper.',
+ more:'Weiterlesen',foot1:'Alle Zusammenfassungen in eigenen Worten, mit vollständiger Quellenangabe.',foot2:'Deutsch · English · فارسی'},
+en:{brand:'Cellfie',nav:'Articles',navT:'Topics',navA:'About me',navC:'Contact',guideT:'New here? How to find your way',guide:[['Pick a topic','Under “Topics” all articles are sorted by field.'],['Read an article','Each article explains one paper step by step, with my own figures.'],['Go further','At the end you find the full source and my opinion.']],catsT:'All topics',catsI:'Articles are sorted by the fields of my degree. New topics arrive with every exam.',soon:'soon',nArt:'articles',allT:'All topics',by:'Written by',role:'Biosciences, Heidelberg University',aboutI:'Who is behind this journal.',ph:'Coming soon.',contactT:'Contact',contactI:'Questions, tips on exciting papers or corrections? I am happy to hear from you.',mail:'Email',uni:'University',insta:'Instagram',addr:'Heidelberg University<br>Faculty of Biosciences<br>69120 Heidelberg, Germany',mailSoon:'coming soon',kicker:'Biosciences · Heidelberg University',
+ heroT:'One paper for every exam topic',
+ heroP:'While I study for my exams, I pick one exciting original paper for each topic and explain it here in my own words: with redrawn figures, the full source, my own opinion and where the topic came up in my studies.',
+ topics:'Topics',latest:'Articles',read:'Read',min:'min read',
+ aboutT:'About this journal',
+ aboutP:['Every article belongs to a topic from my biosciences degree. Rather than restating the abstract, I explain the question, the idea, the experiment and the result so the study is really understood.',
+  'All text is in my own words and all figures are redrawn. The original source is always given in full, with a link.'],
+ back:'← All articles',toc:'Contents',noteT:'Where I met this',exam:'Exam',course:'Lecture',when:'Semester',
+ blank:'to be added',draft:'Draft: I fill in these notes myself.',opT:'My opinion',
+ srcT:'Source',srcBtn:'Open the original paper',srcNote:'Summary in my own words. Figures are my own simplified redrawings, not copies from the paper.',
+ more:'Further reading',foot1:'All summaries in my own words, with full citations.',foot2:'Deutsch · English · فارسی'},
+fa:{brand:'Cellfie',nav:'مقاله‌ها',navT:'مباحث',navA:'درباره‌ی من',navC:'تماس',guideT:'تازه آمده‌اید؟ این‌طوری راهتان را پیدا کنید',guide:[['یک مبحث انتخاب کنید','در بخش «مباحث» همه‌ی مقاله‌ها بر اساس رشته مرتب شده‌اند.'],['مقاله را بخوانید','هر مقاله یک پژوهش را قدم‌به‌قدم و با شکل‌های خودم توضیح می‌دهد.'],['بیشتر بدانید','در پایان، منبع کامل و نظر من آمده است.']],catsT:'همه‌ی مباحث',catsI:'مقاله‌ها بر اساس درس‌های رشته‌ام مرتب شده‌اند. با هر امتحان مبحث‌های تازه اضافه می‌شود.',soon:'به‌زودی',nArt:'مقاله',allT:'همه‌ی مباحث',by:'نوشته‌ی',role:'علوم زیستی، دانشگاه هایدلبرگ',aboutI:'چه کسی پشت این ژورنال است.',ph:'به‌زودی اضافه می‌شود.',contactT:'تماس',contactI:'سؤال، پیشنهاد یک مقاله‌ی جالب یا اصلاحی دارید؟ خوشحال می‌شوم پیام بدهید.',mail:'ایمیل',uni:'دانشگاه',insta:'اینستاگرام',addr:'دانشگاه هایدلبرگ<br>دانشکده‌ی علوم زیستی<br>۶۹۱۲۰ هایدلبرگ، آلمان',mailSoon:'به‌زودی',kicker:'علوم زیستی · دانشگاه هایدلبرگ',
+ heroT:'برای هر مبحث امتحان، یک مقاله',
+ heroP:'همزمان با درس خواندن برای امتحان‌هایم، برای هر مبحث یک مقاله‌ی پژوهشی جالب پیدا می‌کنم و اینجا با زبان خودم توضیحش می‌دهم: با شکل‌هایی که از نو کشیده شده‌اند، منبع کامل، نظر شخصی‌ام و اینکه در کدام درس یا امتحان به آن برخوردم.',
+ topics:'مباحث',latest:'مقاله‌ها',read:'خواندن',min:'دقیقه مطالعه',
+ aboutT:'درباره‌ی این ژورنال',
+ aboutP:['هر مقاله به یکی از مباحث رشته‌ی علوم زیستی من مربوط است. به‌جای تکرار چکیده، پرسش، ایده، آزمایش و نتیجه را طوری توضیح می‌دهم که پژوهش واقعاً فهمیده شود.',
+  'همه‌ی متن‌ها با کلمات خودم نوشته شده‌اند و همه‌ی شکل‌ها از نو کشیده شده‌اند. منبع اصلی همیشه کامل و با لینک آمده است.'],
+ back:'→ همه‌ی مقاله‌ها',toc:'فهرست',noteT:'کجا به این مبحث برخوردم',exam:'امتحان',course:'درس',when:'ترم',
+ blank:'بعداً اضافه می‌شود',draft:'پیش‌نویس: این یادداشت‌ها را خودم پر می‌کنم.',opT:'نظر من',
+ srcT:'منبع',srcBtn:'باز کردن مقاله‌ی اصلی',srcNote:'خلاصه با کلمات خودم. شکل‌ها بازسازی ساده‌شده‌ی خودم هستند و از مقاله کپی نشده‌اند.',
+ more:'برای مطالعه‌ی بیشتر',foot1:'همه‌ی خلاصه‌ها با کلمات خودم و با ذکر کامل منبع.',foot2:'Deutsch · English · فارسی'}
+};
+
+/* labels used inside the diagrams */
+const FIG={
+de:{semi:'semikonservativ',cons:'konservativ',disp:'dispersiv',obs:'Beobachtet',g0:'Start',g1:'1. Generation',g2:'2. Generation',heavy:'schwer (¹⁵N)',light:'leicht (¹⁴N)',hyb:'Hybrid',top:'leicht',bot:'schwer',mol:'DNA-Moleküle',band:'Banden im Röhrchen',model:'Modell'},
+en:{semi:'semi-conservative',cons:'conservative',disp:'dispersive',obs:'Observed',g0:'Start',g1:'Generation 1',g2:'Generation 2',heavy:'heavy (¹⁵N)',light:'light (¹⁴N)',hyb:'hybrid',top:'light',bot:'heavy',mol:'DNA molecules',band:'Bands in the tube',model:'Model'},
+fa:{semi:'نیمه‌حفاظتی',cons:'حفاظتی',disp:'پراکنده',obs:'مشاهده‌شده',g0:'شروع',g1:'نسل اول',g2:'نسل دوم',heavy:'سنگین (¹⁵N)',light:'سبک (¹⁴N)',hyb:'هیبرید',top:'سبک',bot:'سنگین',mol:'مولکول‌های DNA',band:'نوارها در لوله',model:'مدل'}
+};
+
+/* ===== TOPICS (categories) ===== */
+const CATS=[
+ {k:'mikroskopie',de:'Mikroskopie & Methoden',en:'Microscopy & methods',fa:'میکروسکوپی و روش‌ها',d:{de:'Wie wir das Unsichtbare sichtbar machen.',en:'How we make the invisible visible.',fa:'چطور نادیدنی‌ها را می‌بینیم.'}},
+ {k:'genetik',de:'Genetik & Molekularbiologie',en:'Genetics & molecular biology',fa:'ژنتیک و زیست‌شناسی مولکولی',d:{de:'DNA, Gene und wie Information weitergegeben wird.',en:'DNA, genes and how information is passed on.',fa:'DNA، ژن‌ها و انتقال اطلاعات.'}},
+ {k:'zellbiologie',de:'Zellbiologie',en:'Cell biology',fa:'زیست‌شناسی سلولی',d:{de:'Aufbau und Leben der Zelle.',en:'How cells are built and how they live.',fa:'ساختار و زندگی سلول.'}},
+ {k:'mikrobiologie',de:'Mikrobiologie',en:'Microbiology',fa:'میکروب‌شناسی',d:{de:'Bakterien, Archaeen und Viren.',en:'Bacteria, archaea and viruses.',fa:'باکتری‌ها، آرکی‌ها و ویروس‌ها.'}},
+ {k:'evolution',de:'Tierreich & Evolution',en:'Animals & evolution',fa:'جانوران و تکامل',d:{de:'Vielfalt der Tiere und ihre Geschichte.',en:'The diversity of animals and their history.',fa:'تنوع جانوران و تاریخچه‌ی آن‌ها.'}},
+ {k:'oekologie',de:'Ökologie',en:'Ecology',fa:'بوم‌شناسی',d:{de:'Organismen und ihre Umwelt.',en:'Organisms and their environment.',fa:'جانداران و محیط زیستشان.'}}];
+/* ===== ABOUT ME: fill in the empty texts ===== */
+const AUTHOR={name:{de:'Negar Cheraghsahar',en:'Negar Cheraghsahar',fa:'نگار چراغ‌سحر'},email:'negarcheraghi1401@gmail.com',instagram:'glyph.ic',
+ about:{
+ de:['Hallo, ich bin Negar. Ich komme aus dem Iran, lebe seit etwa drei Jahren in Deutschland und studiere <b>Biowissenschaften an der Universität Heidelberg</b>.',
+  'Ich liebe Biologie, und am meisten begeistert mich die <b>Genetik</b>. Ich glaube, dass man mit ihr fast alles verändern kann: wie wir Krankheiten verstehen, wie wir Leben erforschen und wie wir in Zukunft leben.',
+  'Cellfie ist mein Lernprojekt: Zu jedem Prüfungsthema suche ich ein spannendes Paper und erkläre es in eigenen Worten, auf Deutsch, Englisch und Persisch, damit es Menschen in Deutschland, im Iran und überall sonst lesen können.'],
+ en:['Hi, I am Negar. I come from Iran, have lived in Germany for about three years and study <b>Biosciences at Heidelberg University</b> (in German).',
+  'I love biology, and what excites me most is <b>genetics</b>. I believe it can change almost everything: how we understand disease, how we study life and how we will live in the future.',
+  'Cellfie is my study project: for every exam topic I pick an exciting paper and explain it in my own words, in German, English and Persian, so that people in Germany, in Iran and everywhere else can read it.'],
+ fa:['سلام، من نگار هستم. از ایران آمده‌ام، حدود سه سال است که در آلمان زندگی می‌کنم و در <b>دانشگاه هایدلبرگ رشته‌ی علوم زیستی (Biowissenschaften)</b> را به زبان آلمانی می‌خوانم.',
+  'عاشق زیست‌شناسی هستم و بیشتر از همه <b>ژنتیک</b> هیجان‌زده‌ام می‌کند. به نظرم با ژنتیک می‌شود تقریباً همه‌چیز را تغییر داد: اینکه بیماری‌ها را چطور می‌فهمیم، زندگی را چطور پژوهش می‌کنیم و در آینده چطور زندگی خواهیم کرد.',
+  'Cellfie پروژه‌ی درسی من است: برای هر مبحث امتحان یک مقاله‌ی جالب پیدا می‌کنم و با کلمات خودم توضیحش می‌دهم، به آلمانی، انگلیسی و فارسی، تا آدم‌ها در آلمان، در ایران و هر جای دیگر بتوانند آن را بخوانند.']}};
+/* ===== ARTICLES: add a new object here for every new paper ===== */
+const ARTICLES=[{
+ id:'one-microscopy',cat:'mikroskopie',date:'2026-12-12',mins:13,hero:'expand',
+ topic:{de:'Mikroskopie · Auflösungsgrenze',en:'Microscopy · resolution limit',fa:'میکروسکوپی · حد تفکیک'},
+ ref:{text:'Shaib A. H., Chouaib A. A., Chowdhury R., … Rizzoli S. O. (2024/2025). One-step nanoscale expansion microscopy reveals individual protein shapes. <i>Nature Biotechnology</i>, 43(9), 1539–1547. Open Access (CC BY-NC-ND 4.0).',
+  doi:'10.1038/s41587-024-02431-9',url:'https://doi.org/10.1038/s41587-024-02431-9',
+  extra:'Chen F., Tillberg P. W., Boyden E. S. (2015). Expansion microscopy. <i>Science</i>, 347, 543–548.<br>Stringer C. et al. (2021). Cellpose: a generalist algorithm for cellular segmentation. <i>Nature Methods</i>, 18, 100–106.<br>Weigert M. et al. (2018). Content-aware image restoration: pushing the limits of fluorescence microscopy. <i>Nature Methods</i>, 15, 1090–1097.<br>Christiansen E. M. et al. (2018). In silico labeling: predicting fluorescent labels in unlabeled images. <i>Cell</i>, 173, 792–803.'},
+ de:{title:'Proteine sehen mit dem Lichtmikroskop: wenn man die Probe einfach größer macht',
+  lead:'Ein Lichtmikroskop sieht eigentlich nichts, was kleiner als etwa 200 nm ist. Ein Team um Silvio Rizzoli in Göttingen hat Proben zehnfach aufquellen lassen und mit einem cleveren Auswertetrick die Form einzelner Proteine sichtbar gemacht.',
+  cap:'Eigene Darstellung mit gerundeten Richtwerten: Größenordnungen von der Zelle bis zum einzelnen Protein.',
+  body:[
+   {h:'Das Problem: die Auflösungsgrenze',p:['In Biologie 1 lernt man die <b>Abbe-Grenze</b>: Zwei Punkte lassen sich mit Licht nur trennen, wenn sie mindestens etwa <b>d = λ / (2·NA)</b> voneinander entfernt sind. Mit sichtbarem Licht sind das rund <b>200 nm</b>. Eine Zelle sieht man also gut, ein Mitochondrium gerade noch, ein einzelnes Protein von wenigen Nanometern aber gar nicht.',
+    'Bisher gab es zwei Wege: das <b>Elektronenmikroskop</b>, das zwar Nanometer auflöst, aber keine bunten Fluoreszenzmarkierungen zeigt, oder <b>Super-Resolution-Methoden</b> wie STED, PALM und STORM (Nobelpreis Chemie 2014), die teure Spezialgeräte brauchen.']},
+   {h:'Die Idee: nicht die Linse verbessern, sondern die Probe vergrößern',fig:'scale',p:['Die <b>Expansionsmikroskopie</b> (Boyden-Labor, 2015) dreht das Problem um. Man baut in die Probe ein Gel ein, ähnlich dem Material in Windeln. Gibt man Wasser dazu, quillt das Gel auf und zieht alle Moleküle gleichmäßig auseinander. Was vorher 20 nm auseinander lag, liegt danach 200 nm auseinander und ist plötzlich mit einem normalen Mikroskop trennbar.',
+    'Das neue Paper kombiniert diese Idee mit einem zweiten Trick und kommt so in die Größenordnung von <b>etwa einem Nanometer</b>. Die Methode heißt <b>ONE-Mikroskopie</b> (One-step Nanoscale Expansion).']},
+   {h:'So funktioniert es',steps:[
+    ['Verankern','Die Proteine der Probe werden chemisch an ein spezielles quellfähiges Gel (X10-Gel) gebunden.'],
+    ['Zerlegen','Enzyme oder Hitze lockern das Gewebe, damit es sich beim Quellen gleichmäßig auseinanderziehen lässt.'],
+    ['Quellen','In destilliertem Wasser wächst das Gel etwa auf die zehnfache Größe, in jede Richtung.'],
+    ['Färben','Erst jetzt wird ein Fluoreszenzfarbstoff angehängt. Weil alles weiter auseinanderliegt, stören sich die Farbstoffmoleküle nicht.'],
+    ['Flackern auswerten','Man filmt 1.500 bis 2.000 Bilder. Die Farbstoffe flackern zufällig, und eine Software (SRRF) berechnet aus diesem Flackern, wo genau jedes Molekül sitzt.']]},
+   {h:'Was sie gesehen haben',p:['Mit einem ganz normalen Fluoreszenzmikroskop zeigte das Team die <b>Form einzelner Proteine</b>: die fünfteilige Ringstruktur eines <b>GABA<sub>A</sub>-Rezeptors</b>, die typische Y-Form von <b>Antikörpern</b> und sogar, dass das kleine Protein <b>Calmodulin</b> seine Form leicht verändert, wenn es Calcium bindet.',
+    'Besonders spannend ist ein medizinischer Ausblick: In Nervenwasser von Parkinson-Patienten fanden sie mehr kleine Zusammenlagerungen des Proteins <b>α-Synuclein</b> als bei gesunden Menschen. Die Gruppe war mit 7 gegen 7 Personen aber sehr klein, das ist ein erster Hinweis und noch kein Test.']},
+   {h:'Grenzen',p:['Die Probe muss vorher fixiert werden, also lebt sie nicht mehr, und Fixierung kann Artefakte erzeugen. Die Auflösung in der Tiefe (z-Richtung) ist viel schlechter als in der Bildebene. Jedes Gel muss kalibriert werden, weil es nicht immer exakt gleich quillt. Und die 3D-Formen sind deutlich gröber als Strukturen aus Kryo-Elektronenmikroskopie oder Röntgenkristallographie.']},
+   {h:'Verbindung zur Vorlesung GV1 Mikroskopie',p:['In Mikroskopie I rechnen wir mit der Abbe-Formel: Ein 100×-Ölimmersionsobjektiv mit <b>NA = 1,4</b> erreicht bei <b>λ = 500 nm</b> eine Auflösung von 500 / (2 · 1,4) ≈ <b>178 nm</b>. Mehr geht mit Glaslinsen und sichtbarem Licht kaum, denn n·sin(α) lässt sich nicht beliebig steigern.',
+    'Genau hier setzt ONE an: Die Methode ändert <b>weder λ noch NA</b>. Sie ändert die Probe. Nach zehnfacher Quellung liegen zwei Moleküle, die vorher 18 nm auseinander lagen, 180 nm auseinander, und damit wieder über der Abbe-Grenze. Die Physik bleibt gleich, nur das Objekt ist größer.',
+    'Auch Mikroskopie II taucht im Paper auf: die <b>Fluoreszenz</b> (Anregung kurzwellig, Emission langwellig, Stokes-Verschiebung) liefert das Signal, und der Vergleich mit <b>Elektronenmikroskopie</b> (d ≈ 0,2 nm) und <b>Röntgen-Nanoholographie</b> (bis etwa 20 nm) zeigt, wo ONE im Feld steht: fast EM-Auflösung, aber mit einem normalen Lichtmikroskop und mit Farbe.']},
+   {h:'Klausur-Check',p:['Mit diesem Paper kann ich mehrere Lernziele der Vorlesung üben: die Abbe- und Snellius-Gleichung, die numerische Apertur, den Vergleich der Auflösung von Auge (~100 µm), Lichtmikroskop (~200 nm) und EM (~0,2 nm), die Prinzipien der Fluoreszenz und die Grenzen der Lichtmikroskopie. Eine gute Übungsfrage: <i>Warum verletzt Expansionsmikroskopie die Abbe-Grenze nicht?</i>']}],
+  opinion:["<b>Werden Mikroskope noch besser?</b> Ich glaube ja, aber der nächste Sprung kommt wahrscheinlich nicht von besseren Glaslinsen, sondern von Tricks wie in diesem Paper: die Probe verändern, Farbstoffe klug einsetzen und viel mehr rechnen. Die großen Lücken, die Forschende heute spüren, sind klar: Die schärfsten Methoden funktionieren meist nur an <b>fixierten, also toten Proben</b>. Licht schädigt lebende Zellen (Phototoxizität), in die Tiefe von Gewebe sieht man schlecht, Markierungen wie Antikörper sind selbst 10 bis 15 nm groß und verfälschen die Position, und gute Geräte kosten bis zu einer Million Euro. Dazu kommen riesige Datenmengen, die kein Mensch mehr allein anschauen kann.", "<b>Was KI heute schon kann.</b> KI ersetzt das Mikroskop nicht, sie arbeitet <b>mit</b> ihm. Programme wie <i>Cellpose</i> erkennen und zählen Zellen automatisch, <i>CARE</i> entfernt Rauschen aus Bildern, die mit wenig Licht aufgenommen wurden, sodass lebende Zellen geschont werden, und beim „In-silico-Labeling“ sagt ein Netz aus einem ungefärbten Bild voraus, wo eine Fluoreszenzfärbung leuchten würde. Mit <i>AlphaFold</i> (Nobelpreis Chemie 2024) kann KI sogar Proteinstrukturen vorhersagen, und im ONE-Paper wurde die gemessene Form von Otoferlin genau damit verglichen.", "<b>Ersetzt KI den Menschen am Mikroskop?</b> Meiner Meinung nach wird das in Teilen passieren. Zellen zählen, Bilder sortieren, Routine-Messungen und sogar ganze Bildserien in automatisierten Laboren kann KI wahrscheinlich bald besser und schneller als wir. Aber KI lernt aus echten Bildern: Ohne Mikroskop hat sie nichts, woraus sie lernen kann, und sie kann Strukturen „erfinden“, die gar nicht da sind. Deshalb braucht es weiter Menschen, die die richtigen Fragen stellen, Experimente planen und prüfen, ob ein Ergebnis biologisch Sinn ergibt. Unser Dozent hat in der Vorlesung auch vor dem Verlust eigener Fähigkeiten durch KI gewarnt, und das nehme ich ernst: Ich will verstehen, was die KI macht, statt ihr blind zu glauben."]},
+ en:{title:'Seeing proteins with a light microscope: just make the sample bigger',
+  lead:'A light microscope cannot really see anything smaller than about 200 nm. A team led by Silvio Rizzoli in Göttingen swelled samples tenfold and used a clever analysis trick to reveal the shapes of single proteins.',
+  cap:'My own chart with rounded guide values: sizes from the cell down to a single protein.',
+  body:[
+   {h:'The problem: the resolution limit',p:['In Biology 1 you learn the <b>Abbe limit</b>: light can only separate two points if they are at least about <b>d = λ / (2·NA)</b> apart. With visible light that is roughly <b>200 nm</b>. So you see a cell well, a mitochondrion just about, and a single protein of a few nanometres not at all.',
+    'Until now there were two ways round it: the <b>electron microscope</b>, which resolves nanometres but cannot show colourful fluorescent labels, or <b>super-resolution methods</b> such as STED, PALM and STORM (Nobel Prize in Chemistry 2014), which need expensive specialist instruments.']},
+   {h:'The idea: enlarge the sample, not the lens',fig:'scale',p:['<b>Expansion microscopy</b> (Boyden lab, 2015) turns the problem around. A gel, similar to the material in nappies, is built into the sample. Add water and the gel swells, pulling all molecules apart evenly. What was 20 nm apart is now 200 nm apart, and suddenly a normal microscope can separate it.',
+    'The new paper combines this idea with a second trick and reaches the range of <b>about one nanometre</b>. The method is called <b>ONE microscopy</b> (One-step Nanoscale Expansion).']},
+   {h:'How it works',steps:[
+    ['Anchor','The sample’s proteins are chemically bound to a special swellable gel (X10 gel).'],
+    ['Loosen','Enzymes or heat break the tissue up so it can be pulled apart evenly.'],
+    ['Swell','In distilled water the gel grows to about ten times its size, in every direction.'],
+    ['Stain','Only now is a fluorescent dye attached. Because everything is further apart, the dye molecules no longer interfere with each other.'],
+    ['Read the flicker','A film of 1,500 to 2,000 frames is recorded. The dyes flicker at random, and software (SRRF) uses the flicker to compute where each molecule sits.']]},
+   {h:'What they saw',p:['With an ordinary fluorescence microscope the team showed the <b>shape of single proteins</b>: the five-part ring of a <b>GABA<sub>A</sub> receptor</b>, the typical Y shape of <b>antibodies</b>, and even that the small protein <b>calmodulin</b> changes shape slightly when it binds calcium.',
+    'One medical outlook stands out: in the spinal fluid of Parkinson’s patients they found more small clusters of the protein <b>α-synuclein</b> than in healthy people. With only 7 versus 7 people this is a first hint, not yet a test.']},
+   {h:'Limits',p:['The sample must be fixed first, so it is no longer alive, and fixation can cause artefacts. Resolution in depth (z) is much worse than in the image plane. Every gel has to be calibrated because it does not always swell exactly the same. And the 3D shapes are much coarser than structures from cryo-electron microscopy or X-ray crystallography.']},
+   {h:'Link to the GV1 microscopy lectures',p:['In Microscopy I we calculate with the Abbe formula: a 100× oil-immersion objective with <b>NA = 1.4</b> at <b>λ = 500 nm</b> resolves 500 / (2 · 1.4) ≈ <b>178 nm</b>. With glass lenses and visible light you cannot get much further, because n·sin(α) cannot be raised indefinitely.',
+    'This is exactly where ONE comes in: it changes <b>neither λ nor NA</b>. It changes the sample. After tenfold swelling, two molecules that were 18 nm apart are 180 nm apart, back above the Abbe limit. The physics is the same; only the object is bigger.',
+    'Microscopy II shows up too: <b>fluorescence</b> (short-wave excitation, long-wave emission, Stokes shift) provides the signal, and comparing it with <b>electron microscopy</b> (d ≈ 0.2 nm) and <b>X-ray nanoholography</b> (down to about 20 nm) shows where ONE sits: close to EM resolution, but with an ordinary light microscope and in colour.']},
+   {h:'Exam check',p:['This paper lets me practise several learning goals of the lectures: the Abbe and Snell equations, numerical aperture, comparing the resolution of the eye (~100 µm), the light microscope (~200 nm) and the EM (~0.2 nm), the principles of fluorescence and the limits of light microscopy. A good practice question: <i>Why does expansion microscopy not violate the Abbe limit?</i>']}],
+  opinion:["<b>Will microscopes keep getting better?</b> I think so, but the next leap will probably not come from better glass lenses. It will come from tricks like the one in this paper: changing the sample, using dyes cleverly and doing much more computation. The gaps researchers feel today are clear. The sharpest methods mostly work only on <b>fixed, that is dead, samples</b>. Light damages living cells (phototoxicity), it is hard to see deep into tissue, labels such as antibodies are themselves 10 to 15 nm long and shift the apparent position, and good instruments cost up to a million euros. On top of that come huge amounts of data that no person can look through alone.", "<b>What AI can already do.</b> AI does not replace the microscope; it works <b>with</b> it. Tools like <i>Cellpose</i> find and count cells automatically, <i>CARE</i> removes noise from images taken with little light so living cells are spared, and with “in silico labelling” a network predicts from an unstained image where a fluorescent stain would light up. With <i>AlphaFold</i> (Nobel Prize in Chemistry 2024) AI can even predict protein structures, and the ONE paper compared its measured shape of otoferlin with exactly such a prediction.", "<b>Will AI replace people at the microscope?</b> In my opinion, partly yes. Counting cells, sorting images, routine measurements and even whole image series in automated labs are things AI will probably soon do better and faster than we can. But AI learns from real images: without a microscope it has nothing to learn from, and it can “invent” structures that are not there. So we will still need people who ask the right questions, design experiments and check whether a result makes biological sense. Our lecturer also warned about losing our own skills to AI, and I take that seriously: I want to understand what the AI does instead of trusting it blindly."]},
+ fa:{title:'دیدن پروتئین‌ها با میکروسکوپ نوری: کافی است نمونه را بزرگ کنیم',
+  lead:'میکروسکوپ نوری در اصل چیزی کوچک‌تر از حدود ۲۰۰ نانومتر را نمی‌بیند. گروهی به سرپرستی سیلویو ریتسولی در گوتینگن نمونه‌ها را ده برابر متورم کردند و با یک ترفند هوشمندانه‌ی تحلیلی، شکل تک‌تک پروتئین‌ها را نمایان کردند.',
+  cap:'نمودار خودم با مقادیر تقریبی گردشده: اندازه‌ها از سلول تا یک پروتئین.',
+  body:[
+   {h:'مسئله: حد تفکیک',p:['در زیست‌شناسی ۱ با <b>حد آبه</b> آشنا می‌شویم: نور فقط وقتی دو نقطه را از هم جدا نشان می‌دهد که فاصله‌شان دست‌کم حدود <span dir="ltr"><b>d = λ / (2·NA)</b></span> باشد. با نور مرئی این مقدار تقریباً <b>۲۰۰ نانومتر</b> است. پس سلول را خوب می‌بینیم، میتوکندری را به‌سختی، و یک پروتئین چندنانومتری را اصلاً.',
+    'تا امروز دو راه وجود داشت: <b>میکروسکوپ الکترونی</b> که نانومترها را تفکیک می‌کند ولی نشانگرهای فلورسنت رنگی را نشان نمی‌دهد، یا <b>روش‌های فراتفکیک</b> مثل STED، PALM و STORM (نوبل شیمی ۲۰۱۴) که به دستگاه‌های گران و تخصصی نیاز دارند.']},
+   {h:'ایده: به‌جای بهتر کردن عدسی، نمونه را بزرگ کن',fig:'scale',p:['<b>میکروسکوپی انبساطی</b> (آزمایشگاه بویدن، ۲۰۱۵) مسئله را برعکس می‌کند. داخل نمونه ژلی ساخته می‌شود، شبیه ماده‌ی جاذب داخل پوشک. با اضافه کردن آب، ژل متورم می‌شود و همه‌ی مولکول‌ها را یکنواخت از هم دور می‌کند. چیزی که قبلاً ۲۰ نانومتر فاصله داشت، حالا ۲۰۰ نانومتر فاصله دارد و ناگهان با یک میکروسکوپ معمولی قابل تفکیک است.',
+    'مقاله‌ی جدید این ایده را با یک ترفند دوم ترکیب می‌کند و به حدود <b>یک نانومتر</b> می‌رسد. نام این روش <b>میکروسکوپی ONE</b> است (One-step Nanoscale Expansion).']},
+   {h:'روش کار',steps:[
+    ['اتصال','پروتئین‌های نمونه به‌صورت شیمیایی به یک ژل ویژه‌ی متورم‌شونده (ژل X10) متصل می‌شوند.'],
+    ['شل کردن','آنزیم یا حرارت بافت را از هم باز می‌کند تا هنگام تورم یکنواخت کشیده شود.'],
+    ['متورم کردن','ژل در آب مقطر تا حدود ده برابر اندازه‌ی خودش، در همه‌ی جهت‌ها، بزرگ می‌شود.'],
+    ['رنگ‌آمیزی','تازه حالا رنگ فلورسنت اضافه می‌شود. چون همه‌چیز از هم دورتر است، مولکول‌های رنگ مزاحم هم نمی‌شوند.'],
+    ['تحلیل چشمک‌زدن','یک فیلم ۱۵۰۰ تا ۲۰۰۰ فریمی ضبط می‌شود. رنگ‌ها به‌طور تصادفی چشمک می‌زنند و نرم‌افزار (SRRF) از همین چشمک‌زدن جای دقیق هر مولکول را محاسبه می‌کند.']]},
+   {h:'چه چیزی دیدند',p:['این گروه با یک میکروسکوپ فلورسنت کاملاً معمولی <b>شکل تک‌تک پروتئین‌ها</b> را نشان داد: حلقه‌ی پنج‌قسمتی <b>گیرنده‌ی GABA<sub>A</sub></b>، شکل Y مانند <b>آنتی‌بادی‌ها</b>، و حتی اینکه پروتئین کوچک <b>کالمودولین</b> وقتی کلسیم می‌گیرد کمی تغییر شکل می‌دهد.',
+    'یک چشم‌انداز پزشکی هم جالب است: در مایع مغزی‌نخاعی بیماران پارکینسون، تجمع‌های کوچک پروتئین <b>آلفا-سینوکلئین</b> بیشتر از افراد سالم دیده شد. اما گروه با ۷ نفر در برابر ۷ نفر خیلی کوچک بود؛ این فقط یک نشانه‌ی اولیه است و هنوز یک آزمایش تشخیصی نیست.']},
+   {h:'محدودیت‌ها',p:['نمونه باید از قبل تثبیت شود، یعنی دیگر زنده نیست، و تثبیت ممکن است خطای ساختگی ایجاد کند. تفکیک در عمق (جهت z) خیلی ضعیف‌تر از صفحه‌ی تصویر است. هر ژل باید کالیبره شود چون همیشه دقیقاً یکسان متورم نمی‌شود. و شکل‌های سه‌بعدی بسیار درشت‌تر از ساختارهای حاصل از میکروسکوپ الکترونی کرایو یا کریستالوگرافی اشعه‌ی ایکس هستند.']},
+   {h:'ارتباط با درس میکروسکوپی GV1',p:['در میکروسکوپی ۱ با فرمول آبه حساب می‌کنیم: یک عدسی شیئی ۱۰۰× با روغن ایمرسیون و <b>NA = 1.4</b> در طول موج <b>λ = 500 nm</b> به تفکیک <span dir="ltr">500 / (2 · 1.4) ≈ <b>178 nm</b></span> می‌رسد. با عدسی شیشه‌ای و نور مرئی خیلی بیشتر از این نمی‌شود، چون <span dir="ltr">n·sin(α)</span> را نمی‌توان بی‌نهایت بالا برد.',
+    'روش ONE دقیقاً همین‌جا وارد می‌شود: <b>نه λ را تغییر می‌دهد و نه NA را</b>. خود نمونه را تغییر می‌دهد. بعد از ده برابر متورم شدن، دو مولکول که ۱۸ نانومتر از هم فاصله داشتند، ۱۸۰ نانومتر فاصله پیدا می‌کنند و دوباره بالای حد آبه قرار می‌گیرند. فیزیک همان است، فقط جسم بزرگ‌تر شده.',
+    'میکروسکوپی ۲ هم در این مقاله دیده می‌شود: <b>فلورسانس</b> (تحریک با طول موج کوتاه، نشر با طول موج بلند، جابه‌جایی استوکس) سیگنال را می‌سازد، و مقایسه با <b>میکروسکوپ الکترونی</b> (حدود ۰٫۲ نانومتر) و <b>نانوهولوگرافی اشعه‌ی ایکس</b> (تا حدود ۲۰ نانومتر) نشان می‌دهد ONE کجای این میدان است: نزدیک به تفکیک میکروسکوپ الکترونی، اما با یک میکروسکوپ نوری معمولی و رنگی.']},
+   {h:'چک‌لیست امتحان',p:['با این مقاله می‌توانم چند هدف یادگیری درس را تمرین کنم: معادله‌ی آبه و قانون اسنل، روزنه‌ی عددی، مقایسه‌ی تفکیک چشم (حدود ۱۰۰ میکرومتر)، میکروسکوپ نوری (حدود ۲۰۰ نانومتر) و میکروسکوپ الکترونی (حدود ۰٫۲ نانومتر)، اصول فلورسانس و محدودیت‌های میکروسکوپ نوری. یک سؤال تمرینی خوب: <i>چرا میکروسکوپی انبساطی حد آبه را نقض نمی‌کند؟</i>']}],
+  opinion:["<b>آیا میکروسکوپ‌ها باز هم پیشرفته‌تر می‌شوند؟</b> به نظرم بله، ولی جهش بعدی احتمالاً از عدسی‌های شیشه‌ای بهتر نمی‌آید. از ترفندهایی مثل همین مقاله می‌آید: تغییر دادن خود نمونه، استفاده‌ی هوشمندانه از رنگ‌ها و محاسبات خیلی بیشتر. کمبودهایی که پژوهشگرها امروز حس می‌کنند روشن است: دقیق‌ترین روش‌ها معمولاً فقط روی <b>نمونه‌های تثبیت‌شده، یعنی مرده</b> کار می‌کنند. نور به سلول‌های زنده آسیب می‌زند (سمیت نوری)، دیدن عمق بافت سخت است، نشانگرهایی مثل آنتی‌بادی خودشان ۱۰ تا ۱۵ نانومتر طول دارند و جای واقعی مولکول را کمی جابه‌جا نشان می‌دهند، و دستگاه‌های خوب تا یک میلیون یورو قیمت دارند. به این‌ها حجم عظیم داده‌ها را هم اضافه کنید که هیچ انسانی به‌تنهایی نمی‌تواند همه را ببیند.", "<b>هوش مصنوعی امروز چه می‌کند؟</b> هوش مصنوعی جای میکروسکوپ را نمی‌گیرد، بلکه <b>همراه</b> آن کار می‌کند. برنامه‌هایی مثل <i>Cellpose</i> سلول‌ها را خودکار تشخیص می‌دهند و می‌شمارند، <i>CARE</i> نویز تصاویری را که با نور کم گرفته شده‌اند پاک می‌کند تا به سلول‌های زنده آسیب کمتری برسد، و در روش «نشانه‌گذاری درسیلیکو» یک شبکه‌ی عصبی از روی تصویر رنگ‌نشده پیش‌بینی می‌کند که رنگ فلورسنت کجا روشن می‌شد. با <i>AlphaFold</i> (نوبل شیمی ۲۰۲۴) هوش مصنوعی حتی ساختار پروتئین‌ها را پیش‌بینی می‌کند، و در مقاله‌ی ONE شکل اندازه‌گیری‌شده‌ی پروتئین اوتوفرلین دقیقاً با همین پیش‌بینی مقایسه شد.", "<b>آیا هوش مصنوعی جای انسان پشت میکروسکوپ را می‌گیرد؟</b> به نظر من تا حدی این اتفاق می‌افتد. شمردن سلول‌ها، دسته‌بندی تصاویر، اندازه‌گیری‌های روزمره و حتی کل سری‌های تصویربرداری در آزمایشگاه‌های خودکار را هوش مصنوعی احتمالاً به‌زودی بهتر و سریع‌تر از ما انجام می‌دهد. اما هوش مصنوعی از تصاویر واقعی یاد می‌گیرد: بدون میکروسکوپ چیزی برای یاد گرفتن ندارد، و ممکن است ساختارهایی را «بسازد» که اصلاً وجود ندارند. پس همچنان به انسان‌هایی نیاز است که سؤال درست بپرسند، آزمایش طراحی کنند و بررسی کنند که نتیجه از نظر زیستی منطقی است یا نه. استادمان هم در کلاس درباره‌ی از دست رفتن مهارت‌هایمان به خاطر هوش مصنوعی هشدار داد، و من این را جدی می‌گیرم: می‌خواهم بفهمم هوش مصنوعی چه می‌کند، نه اینکه کورکورانه به آن اعتماد کنم."]},
+ notes:{exam:{de:'GV1-Klausur (in Vorbereitung)',en:'GV1 exam (preparing now)',fa:'امتحان GV1 (در حال آماده شدن)'},course:{de:'GV1 Mikroskopie I & II, Prof. Gáspár Jékely, COS Heidelberg',en:'GV1 Microscopy I & II, Prof. Gáspár Jékely, COS Heidelberg',fa:'میکروسکوپی ۱ و ۲ در GV1، پروفسور گاسپار ییکلی، COS هایدلبرگ'},when:{de:'1. Semester, WiSe 2026/27',en:'1st semester, winter 2026/27',fa:'ترم اول، زمستان ۲۰۲۶/۲۷'}}
+},
+{
+ id:'meselson-stahl',cat:'genetik',date:'2026-12-12',mins:8,hero:'tubes',
+ topic:{de:'Molekularbiologie · DNA-Replikation',en:'Molecular biology · DNA replication',fa:'زیست‌شناسی مولکولی · همانندسازی DNA'},
+ ref:{text:'Meselson M., Stahl F. W. (1958). The replication of DNA in <i>Escherichia coli</i>. <i>Proceedings of the National Academy of Sciences of the USA</i>, 44(7), 671–682.',
+  doi:'10.1073/pnas.44.7.671',url:'https://doi.org/10.1073/pnas.44.7.671',
+  extra:'Frederic L. Holmes (2001): <i>Meselson, Stahl, and the Replication of DNA: A History of “The Most Beautiful Experiment in Biology”</i>. Yale University Press.'},
+ de:{title:'Wie kopiert sich DNA? Das „schönste Experiment der Biologie“',
+  lead:'1958 zeigten Matthew Meselson und Franklin Stahl mit schwerem Stickstoff und einer Zentrifuge, dass jede neue DNA-Doppelhelix einen alten und einen neuen Strang besitzt. Ein Experiment, das man in jeder Genetik-Vorlesung trifft, und zu Recht.',
+  cap:'Eigene Neuzeichnung: Was jedes Modell vorhersagt und was tatsächlich beobachtet wurde.',
+  body:[
+   {h:'Die Frage',p:['1953 beschrieben Watson und Crick die DNA als Doppelhelix aus zwei komplementären Strängen. Damit war klar, <b>dass</b> DNA kopiert werden kann, aber nicht <b>wie</b>. Drei Möglichkeiten standen im Raum:',
+    '<b>Semikonservativ:</b> Die beiden Stränge trennen sich, jeder dient als Vorlage. Jede Tochter-Helix hat einen alten und einen neuen Strang.<br><b>Konservativ:</b> Die alte Helix bleibt komplett erhalten, daneben entsteht eine komplett neue.<br><b>Dispersiv:</b> Alte und neue Stücke werden bunt gemischt, jeder Strang ist ein Flickenteppich.',
+    'Unter dem Mikroskop kann man das nicht sehen. Man braucht einen Trick, um alte und neue DNA zu <b>markieren</b> und auseinanderzuhalten.']},
+   {h:'Die Idee: DNA wiegen',p:['Stickstoff ist ein Baustein jeder Base. Das seltene Isotop <b>¹⁵N</b> ist etwas schwerer als das normale <b>¹⁴N</b>. Wächst ein Bakterium nur mit ¹⁵N, wird seine gesamte DNA ein kleines bisschen dichter.',
+    'Dieser Unterschied ist winzig, aber messbar: In einer Lösung aus <b>Cäsiumchlorid (CsCl)</b> bildet sich bei sehr schneller Zentrifugation ein Dichtegradient. Jedes DNA-Molekül wandert genau an die Stelle, an der die Lösung so dicht ist wie es selbst, und sammelt sich dort als schmale Bande. Schwere DNA liegt weiter unten, leichte weiter oben.']},
+   {h:'Das Experiment',steps:[
+    ['Schwer machen','<i>E. coli</i> wächst über viele Generationen in einem Medium, dessen einzige Stickstoffquelle ¹⁵N ist. Die gesamte DNA ist jetzt „schwer“.'],
+    ['Umsetzen','Die Bakterien kommen plötzlich in normales ¹⁴N-Medium. Alles, was ab jetzt neu gebaut wird, ist „leicht“.'],
+    ['Proben nehmen','Nach jeder Zellteilung (Generation) wird eine Probe entnommen und die DNA freigesetzt.'],
+    ['Zentrifugieren','Die DNA wird etwa 20 Stunden in CsCl zentrifugiert. Mit UV-Licht fotografiert man, wo die Banden liegen.']]},
+   {h:'Das Ergebnis',fig:'models',p:['<b>Start:</b> eine einzige schwere Bande.',
+    '<b>Nach einer Generation:</b> eine einzige Bande genau <b>in der Mitte</b> zwischen schwer und leicht. Damit ist das konservative Modell erledigt, denn es hätte eine schwere und eine leichte Bande vorhergesagt.',
+    '<b>Nach zwei Generationen:</b> zwei gleich starke Banden, eine in der Mitte (Hybrid) und eine leichte. Das dispersive Modell hätte nur <b>eine</b> Bande vorhergesagt, die langsam Richtung leicht wandert. Auch dieses Modell fällt.',
+    'In späteren Generationen wird die leichte Bande immer stärker, die Hybrid-Bande bleibt bestehen. Genau das sagt das semikonservative Modell voraus. Als zusätzlichen Test erhitzten die beiden die Hybrid-DNA: Sie zerfiel in zwei Untereinheiten, eine schwere und eine leichte, also in einen alten und einen neuen Strang.']},
+   {h:'Warum es so schön ist',p:['Das Experiment beantwortet eine große Frage mit einem einzigen Bild aus Banden. Es braucht keine komplizierte Statistik: Jede Generation schließt sichtbar ein Modell aus. Deshalb nennt man es oft „das schönste Experiment der Biologie“.',
+    'Für die Klausur lohnt es sich, die Banden für jedes Modell selbst aufzuzeichnen. Wer das kann, versteht auch, warum DNA-Polymerase einen Matrizenstrang braucht und warum die Replikation am Leitstrang und Folgestrang unterschiedlich abläuft.']}],
+  opinion:'Hier schreibe ich meine persönliche Meinung zu diesem Paper: was mich überrascht hat, was ich anders machen würde und warum ich es empfehle.'},
+ en:{title:'How does DNA copy itself? “The most beautiful experiment in biology”',
+  lead:'In 1958, Matthew Meselson and Franklin Stahl used heavy nitrogen and a centrifuge to show that every new DNA double helix has one old and one new strand. It turns up in every genetics course, and for good reason.',
+  cap:'My own redrawing: what each model predicts and what was actually observed.',
+  body:[
+   {h:'The question',p:['In 1953 Watson and Crick described DNA as a double helix of two complementary strands. That made it clear <b>that</b> DNA can be copied, but not <b>how</b>. There were three possibilities:',
+    '<b>Semi-conservative:</b> the two strands separate and each serves as a template. Every daughter helix has one old and one new strand.<br><b>Conservative:</b> the old helix stays fully intact and a completely new one is built beside it.<br><b>Dispersive:</b> old and new pieces are mixed, so every strand is a patchwork.',
+    'You cannot see this under a microscope. You need a trick to <b>label</b> old and new DNA and tell them apart.']},
+   {h:'The idea: weigh the DNA',p:['Nitrogen is part of every base. The rare isotope <b>¹⁵N</b> is slightly heavier than ordinary <b>¹⁴N</b>. If a bacterium grows with only ¹⁵N, all of its DNA becomes a little denser.',
+    'The difference is tiny but measurable. In a solution of <b>caesium chloride (CsCl)</b>, very fast centrifugation creates a density gradient. Each DNA molecule moves to exactly the point where the solution is as dense as itself and collects there as a narrow band. Heavy DNA sits lower, light DNA higher.']},
+   {h:'The experiment',steps:[
+    ['Make it heavy','<i>E. coli</i> grows for many generations in a medium whose only nitrogen source is ¹⁵N. All of its DNA is now “heavy”.'],
+    ['Switch','The bacteria are suddenly moved to normal ¹⁴N medium. Everything built from now on is “light”.'],
+    ['Sample','After each cell division (generation) a sample is taken and the DNA released.'],
+    ['Spin','The DNA is centrifuged in CsCl for about 20 hours. UV photographs show where the bands lie.']]},
+   {h:'The result',fig:'models',p:['<b>Start:</b> a single heavy band.',
+    '<b>After one generation:</b> a single band exactly <b>halfway</b> between heavy and light. That rules out the conservative model, which predicts one heavy and one light band.',
+    '<b>After two generations:</b> two equal bands, one halfway (hybrid) and one light. The dispersive model predicts just <b>one</b> band drifting slowly towards light. It fails too.',
+    'In later generations the light band grows stronger while the hybrid band remains, exactly as the semi-conservative model predicts. As an extra test they heated the hybrid DNA: it split into two subunits, one heavy and one light, that is, one old and one new strand.']},
+   {h:'Why it is so beautiful',p:['The experiment answers a big question with a single picture of bands. It needs no complicated statistics: each generation visibly rules out a model. That is why it is often called “the most beautiful experiment in biology”.',
+    'For the exam it pays to draw the bands for each model yourself. If you can do that, you also understand why DNA polymerase needs a template strand and why the leading and lagging strands are copied differently.']}],
+  opinion:'This is where I write my personal opinion of the paper: what surprised me, what I would do differently and why I recommend it.'},
+ fa:{title:'DNA چطور از خودش کپی می‌گیرد؟ «زیباترین آزمایش زیست‌شناسی»',
+  lead:'در سال ۱۹۵۸، متیو مزلسون و فرانکلین استال با نیتروژن سنگین و یک سانتریفیوژ نشان دادند که هر مارپیچ دوگانه‌ی تازه‌ی DNA یک رشته‌ی قدیمی و یک رشته‌ی جدید دارد. این آزمایشی است که در هر درس ژنتیک به آن برمی‌خوریم، و به‌حق.',
+  cap:'بازسازی خودم: پیش‌بینی هر مدل و آنچه واقعاً دیده شد.',
+  body:[
+   {h:'پرسش',p:['در سال ۱۹۵۳ واتسون و کریک DNA را به شکل مارپیچ دوگانه‌ای از دو رشته‌ی مکمل توصیف کردند. پس روشن شد <b>که</b> DNA می‌تواند کپی شود، اما نه <b>اینکه چطور</b>. سه احتمال وجود داشت:',
+    '<b>نیمه‌حفاظتی:</b> دو رشته از هم جدا می‌شوند و هر کدام الگوی یک رشته‌ی تازه می‌شود. هر مارپیچ دختر یک رشته‌ی قدیمی و یک رشته‌ی جدید دارد.<br><b>حفاظتی:</b> مارپیچ قدیمی کامل باقی می‌ماند و کنارش یک مارپیچ کاملاً جدید ساخته می‌شود.<br><b>پراکنده:</b> تکه‌های قدیمی و جدید درهم مخلوط می‌شوند و هر رشته مثل یک وصله‌کاری است.',
+    'این را زیر میکروسکوپ نمی‌شود دید. باید راهی پیدا کرد که DNA قدیمی و جدید را <b>علامت‌گذاری</b> کرد و از هم تشخیص داد.']},
+   {h:'ایده: وزن کردن DNA',p:['نیتروژن در ساختار همه‌ی بازها هست. ایزوتوپ کمیاب <b>¹⁵N</b> کمی از <b>¹⁴N</b> معمولی سنگین‌تر است. اگر باکتری فقط با ¹⁵N رشد کند، همه‌ی DNA آن کمی چگال‌تر می‌شود.',
+    'این تفاوت خیلی کوچک اما قابل اندازه‌گیری است. در محلول <b>کلرید سزیم (CsCl)</b>، سانتریفیوژ با سرعت بسیار زیاد یک شیب چگالی می‌سازد. هر مولکول DNA دقیقاً به جایی می‌رود که چگالی محلول با چگالی خودش برابر است و آنجا به شکل یک نوار باریک جمع می‌شود. DNA سنگین پایین‌تر و DNA سبک بالاتر قرار می‌گیرد.']},
+   {h:'آزمایش',steps:[
+    ['سنگین کردن','باکتری <i>E. coli</i> چندین نسل در محیطی رشد می‌کند که تنها منبع نیتروژنش ¹⁵N است. حالا همه‌ی DNA آن «سنگین» است.'],
+    ['جابه‌جایی','باکتری‌ها ناگهان به محیط معمولی ¹⁴N منتقل می‌شوند. هر چیزی که از این به بعد ساخته شود «سبک» است.'],
+    ['نمونه‌برداری','بعد از هر تقسیم سلولی (هر نسل) یک نمونه برداشته و DNA آن آزاد می‌شود.'],
+    ['سانتریفیوژ','DNA حدود ۲۰ ساعت در CsCl سانتریفیوژ می‌شود. با عکس‌برداری زیر نور فرابنفش جای نوارها دیده می‌شود.']]},
+   {h:'نتیجه',fig:'models',p:['<b>شروع:</b> فقط یک نوار سنگین.',
+    '<b>بعد از یک نسل:</b> فقط یک نوار، دقیقاً <b>وسط</b> سنگین و سبک. این مدل حفاظتی را رد می‌کند، چون آن مدل یک نوار سنگین و یک نوار سبک پیش‌بینی می‌کرد.',
+    '<b>بعد از دو نسل:</b> دو نوار هم‌اندازه، یکی وسط (هیبرید) و یکی سبک. مدل پراکنده فقط <b>یک</b> نوار پیش‌بینی می‌کرد که آرام‌آرام به سمت سبک می‌رود. پس این مدل هم رد می‌شود.',
+    'در نسل‌های بعدی نوار سبک پررنگ‌تر می‌شود و نوار هیبرید باقی می‌ماند، دقیقاً همان چیزی که مدل نیمه‌حفاظتی پیش‌بینی می‌کند. به‌عنوان آزمون اضافه، آن‌ها DNA هیبرید را حرارت دادند: به دو زیرواحد تقسیم شد، یکی سنگین و یکی سبک، یعنی یک رشته‌ی قدیمی و یک رشته‌ی جدید.']},
+   {h:'چرا این‌قدر زیباست',p:['این آزمایش به یک پرسش بزرگ فقط با یک تصویر از چند نوار جواب می‌دهد. به آمار پیچیده نیازی ندارد: هر نسل به‌وضوح یک مدل را کنار می‌گذارد. به همین دلیل اغلب به آن «زیباترین آزمایش زیست‌شناسی» می‌گویند.',
+    'برای امتحان بهتر است نوارهای هر مدل را خودتان بکشید. کسی که بتواند این کار را بکند، می‌فهمد چرا DNA پلیمراز به رشته‌ی الگو نیاز دارد و چرا رشته‌ی پیشرو و رشته‌ی پیرو متفاوت کپی می‌شوند.']}],
+  opinion:'اینجا نظر شخصی‌ام را درباره‌ی این مقاله می‌نویسم: چه چیزی برایم جالب بود، چه کاری را متفاوت انجام می‌دادم و چرا خواندنش را پیشنهاد می‌کنم.'},
+ notes:{exam:'',course:'',when:''}
+}];
+
+const app=document.getElementById('app');
+let lang='de';
+try{lang=localStorage.getItem('bj-lang')||'de'}catch(e){}
+if(!UI[lang])lang='de';
+
+/* --- diagrams --- */
+function strand(x,y,w,kind){ // kind: 'H','L', or 'M' (mixed)
+  if(kind!=='M')return `<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="${kind==='H'?'var(--h)':'var(--l)'}"/>`;
+  let s='',n=4,sw=w/n;for(let i=0;i<n;i++)s+=`<rect x="${x+i*sw}" y="${y}" width="${sw-1}" height="7" rx="3" fill="${i%2?'var(--l)':'var(--h)'}"/>`;return s;
+}
+function mol(x,y,a,b){return strand(x,y,58,a)+strand(x,y+11,58,b)}
+function tube(x,y,bands,f){ // bands: list of positions 0=light(top)..1=heavy(bottom), with weight
+  let s=`<rect x="${x}" y="${y}" width="34" height="96" rx="12" fill="#f6f1fa" stroke="#b9a8c9"/>`;
+  for(const [p,c] of bands)s+=`<rect x="${x+4}" y="${y+14+p*62}" width="26" height="7" rx="2" fill="${c}"/>`;
+  return s;
+}
+function modelsFig(L){
+  const f=FIG[L],rtl=L==='fa',W=640;
+  const H='#2b1240',Lc='#ff8a70',HY='#8a4fc4';
+  const rows=[
+   {n:f.semi,g1:[['H','L'],['H','L']],g2:[['H','L'],['L','L'],['H','L'],['L','L']],t1:[[.5,HY]],t2:[[.5,HY],[0,Lc]],ok:true},
+   {n:f.cons,g1:[['H','H'],['L','L']],g2:[['H','H'],['L','L'],['L','L'],['L','L']],t1:[[1,H],[0,Lc]],t2:[[1,H],[0,Lc]],ok:false},
+   {n:f.disp,g1:[['M','M'],['M','M']],g2:[['M','L'],['L','M'],['M','L'],['L','M']],t1:[[.5,HY]],t2:[[.25,HY]],ok:false}];
+  const X=v=>rtl?W-v:v, anchor=rtl?'end':'start';
+  let s=`<svg viewBox="0 0 ${W} 520" style="--h:${H};--l:${Lc}" font-family="${rtl?'Vazirmatn,Tahoma':'Inter,system-ui'},sans-serif" role="img" aria-label="${f.model}">`;
+  // column heads
+  const cx=[150,330,480,570];
+  const heads=[f.g1+' · '+f.mol,f.g2+' · '+f.mol,f.g1,f.g2];
+  s+=`<text x="${X(12)}" y="22" font-size="13" font-weight="700" fill="#5d4f68" text-anchor="${anchor}">${f.model}</text>`;
+  heads.forEach((h,i)=>{s+=`<text x="${X(cx[i]+(i<2?20:17))}" y="22" font-size="12" fill="#5d4f68" text-anchor="middle">${i<2?h:''}</text>`});
+  s+=`<text x="${X(525)}" y="22" font-size="12" fill="#5d4f68" text-anchor="middle">${f.band}</text>`;
+  s+=`<text x="${X(497)}" y="40" font-size="11" fill="#5d4f68" text-anchor="middle">${f.g1}</text><text x="${X(587)}" y="40" font-size="11" fill="#5d4f68" text-anchor="middle">${f.g2}</text>`;
+  rows.concat([{n:f.obs,obs:true,t1:[[.5,HY]],t2:[[.5,HY],[0,Lc]],ok:true}]).forEach((r,i)=>{
+    const y=56+i*114;
+    s+=`<rect x="4" y="${y-6}" width="${W-8}" height="108" rx="12" fill="${r.obs?'#fff1ec':(i%2?'#ffffff':'#faf6fd')}" stroke="${r.obs?'#ff5d3d':'none'}"/>`;
+    s+=`<text x="${X(16)}" y="${y+40}" font-size="15" font-weight="700" fill="#1d1026" text-anchor="${anchor}">${r.n}</text>`;
+    s+=`<text x="${X(16)}" y="${y+62}" font-size="18" font-weight="700" fill="${r.ok?'#1f9d55':'#d63a1d'}" text-anchor="${anchor}">${r.ok?'✓':'✗'}</text>`;
+    if(r.g1){
+      // draw molecules (mirror position for RTL)
+      const place=(list,x0,cols)=>list.forEach((m,k)=>{const xx=x0+(k%cols)*66,yy=y+14+Math.floor(k/cols)*40;const px=rtl?W-xx-58:xx;s+=mol(px,yy,m[0],m[1])});
+      place(r.g1,140,1);place(r.g2,250,2);
+    }else{
+      s+=`<text x="${X(250)}" y="${y+52}" font-size="13" fill="#5d4f68" text-anchor="${anchor}">Meselson &amp; Stahl, 1958</text>`;
+    }
+    s+=tube(rtl?W-480-34:480,y,r.t1)+tube(rtl?W-570-34:570,y,r.t2);
+  });
+  // legend
+  const ly=510;
+  const leg=[[H,f.heavy],[Lc,f.light],[HY,f.hyb]];
+  leg.forEach((l,i)=>{const lx=16+i*170;s+=`<rect x="${rtl?W-lx-22:lx}" y="${ly-9}" width="22" height="8" rx="4" fill="${l[0]}"/><text x="${rtl?W-lx-30:lx+30}" y="${ly}" font-size="12.5" fill="#1d1026" text-anchor="${anchor}">${l[1]}</text>`});
+  s+=`<text x="${X(W-12)}" y="${ly}" font-size="11" fill="#5d4f68" text-anchor="${rtl?'start':'end'}">↑ ${f.top} · ↓ ${f.bot}</text>`;
+  return s+'</svg>';
+}
+function tubesHero(L){ // compact hero figure: tubes at 0,1,2 generations
+  const f=FIG[L],H='#2b1240',Lc='#ff8a70',HY='#8a4fc4',rtl=L==='fa';
+  const cols=[[f.g0,[[1,H]]],[f.g1,[[.5,HY]]],[f.g2,[[.5,HY],[0,Lc]]]];
+  let s=`<svg viewBox="0 0 360 220" font-family="${rtl?'Vazirmatn,Tahoma':'Inter,system-ui'},sans-serif" role="img" aria-label="${f.obs}">`;
+  (rtl?cols.slice().reverse():cols).forEach((c,i)=>{const x=40+i*110;
+    s+=`<rect x="${x}" y="20" width="56" height="160" rx="20" fill="#f6f1fa" stroke="#b9a8c9" stroke-width="1.5"/>`;
+    c[1].forEach(([p,col])=>{s+=`<rect x="${x+7}" y="${44+p*104}" width="42" height="11" rx="3" fill="${col}"/>`});
+    s+=`<text x="${x+28}" y="205" font-size="13" text-anchor="middle" fill="#1d1026">${c[0]}</text>`;});
+  s+=`<text x="${rtl?348:12}" y="56" font-size="11" fill="#5d4f68" text-anchor="${rtl?'end':'start'}">${f.top}</text><text x="${rtl?348:12}" y="160" font-size="11" fill="#5d4f68" text-anchor="${rtl?'end':'start'}">${f.bot}</text>`;
+  return s+'</svg>';
+}
+function helix(){
+  let s='<svg viewBox="0 0 520 300" aria-hidden="true">';
+  for(let i=0;i<=26;i++){const x=20+i*18.5,a=Math.sin(i/26*Math.PI*3.2)*90,y1=150+a,y2=150-a;
+    s+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${i%3?'#8a4fc4':'#ff5d3d'}" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;}
+  const path=sg=>{let d='';for(let i=0;i<=104;i++){const x=20+i*4.625,y=150+sg*Math.sin(i/104*Math.PI*3.2)*90;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d};
+  s+=`<path d="${path(1)}" fill="none" stroke="#ffb4a3" stroke-width="9" stroke-linecap="round"/><path d="${path(-1)}" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>`;
+  return s+'</svg>';
+}
+
+
+const SC={
+de:{cell:'Tierische Zelle',mito:'Mitochondrium',lim:'Grenze des Lichtmikroskops',sted:'STED / PALM / STORM (Nobelpreis 2014)',ribo:'Ribosom',igg:'Antikörper (IgG)',gfp:'GFP-Protein',one:'ONE-Mikroskopie',head:'Wie klein ist was? (logarithmische Skala)',
+ before:'Vorher: alles verschwimmt',after:'Nach 10× Quellung: einzeln sichtbar',gel:'Gel + Wasser'},
+en:{cell:'Animal cell',mito:'Mitochondrion',lim:'Light-microscope limit',sted:'STED / PALM / STORM (Nobel Prize 2014)',ribo:'Ribosome',igg:'Antibody (IgG)',gfp:'GFP protein',one:'ONE microscopy',head:'How small is what? (log scale)',
+ before:'Before: everything blurs',after:'After 10× swelling: seen one by one',gel:'gel + water'},
+fa:{cell:'سلول جانوری',mito:'میتوکندری',lim:'حد میکروسکوپ نوری',sted:'STED / PALM / STORM (نوبل ۲۰۱۴)',ribo:'ریبوزوم',igg:'آنتی‌بادی (IgG)',gfp:'پروتئین GFP',one:'میکروسکوپی ONE',head:'چه چیزی چقدر کوچک است؟ (مقیاس لگاریتمی)',
+ before:'قبل: همه‌چیز تار است',after:'بعد از ۱۰ برابر متورم شدن: تک‌تک دیده می‌شوند',gel:'ژل + آب'}};
+function scaleFig(L){ // HTML bars on log scale from 1 nm to 20 µm
+  const c=SC[L],rows=[[c.cell,20000,'20 µm'],[c.mito,1000,'~1 µm'],[c.lim,200,'~200 nm',1],[c.sted,20,'~20 nm'],[c.ribo,25,'~25 nm'],[c.igg,12,'~12 nm'],[c.gfp,4,'~4 nm'],[c.one,1,'~1 nm',2]];
+  const w=v=>Math.max(3,Math.log10(v*1.6)/Math.log10(20000*1.6)*100);
+  return `<div style="font-size:14px"><div style="font-weight:700;margin-bottom:10px">${c.head}</div>${rows.map(r=>`<div style="display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px;align-items:center;margin:6px 0">
+   <span style="${r[3]?'font-weight:700':''}">${r[0]}</span>
+   <span style="display:flex;align-items:center;gap:8px"><i style="display:block;height:14px;border-radius:7px;width:${w(r[1]).toFixed(1)}%;background:${r[3]===2?'#ff5d3d':r[3]===1?'#2b1240':'#c7b2e0'}"></i><span dir="ltr" style="white-space:nowrap;color:#5d4f68">${r[2]}</span></span></div>`).join('')}</div>`;
+}
+function expandHero(L){
+  const c=SC[L],rtl=L==='fa';
+  const pts=[[0,0],[1,.6],[.3,1.1],[-.7,.8],[1.6,-.2]];
+  const blob=(cx,cy,k,r,blur)=>pts.map(([x,y])=>`<circle cx="${cx+x*k}" cy="${cy+y*k}" r="${r}" fill="#ff5d3d" ${blur?'filter="url(#bl)" opacity=".75"':''}/>`).join('');
+  const L1=rtl?250:20,L2=rtl?20:250;
+  return `<svg viewBox="0 0 360 220" font-family="${rtl?'Vazirmatn,Tahoma':'Inter,system-ui'},sans-serif" role="img" aria-label="${c.before} / ${c.after}">
+  <defs><filter id="bl"><feGaussianBlur stdDeviation="7"/></filter></defs>
+  <rect x="${L1}" y="70" width="90" height="90" rx="10" fill="#2b1240"/>${blob(L1+38,108,9,6,1)}
+  <rect x="${L2}" y="20" width="90" height="150" rx="10" fill="#2b1240"/>${blob(L2+32,82,28,5,0)}
+  <path d="M${rtl?238:122} 115 H${rtl?122:238}" stroke="#8a4fc4" stroke-width="4" marker-end="url(#ar)"/>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a4fc4"/></marker></defs>
+  <text x="180" y="100" font-size="12" text-anchor="middle" fill="#1d1026">${c.gel}</text>
+  <text x="${L1+45}" y="185" font-size="11.5" text-anchor="middle" fill="#1d1026"><tspan x="${L1+45}">${c.before.split(':')[0]}</tspan></text>
+  <text x="${L2+45}" y="190" font-size="11.5" text-anchor="middle" fill="#1d1026"><tspan x="${L2+45}">×10</tspan></text>
+  </svg>`;
+}
+const FIGS={models:modelsFig,scale:scaleFig,expand:expandHero};
+const HEROES={tubes:tubesHero,expand:expandHero};
+/* --- views --- */
+const fmt=(d,L)=>new Date(d+'T12:00:00').toLocaleDateString(L==='fa'?'fa-IR':L==='en'?'en-GB':'de-DE',{year:'numeric',month:'long',day:'numeric'});
+function catName(k){const c=CATS.find(x=>x.k===k);return c?c[lang]:''}
+function cardList(list){const u=UI[lang];return `<div class="cards">${list.map(a=>`<a class="card" href="#${a.id}">
+      <div class="thumb">${HEROES[a.hero](lang).replace('<svg','<svg style="width:100%;height:150px;background:#fff;border-radius:10px"')}</div>
+      <div class="body"><span class="tag">${catName(a.cat)}</span><h3>${a[lang].title}</h3>
+      <div class="meta">${fmt(a.date,lang)} · ${a.mins.toLocaleString(lang==='fa'?'fa-IR':lang)} ${u.min}</div></div></a>`).join('')}</div>`}
+function catGrid(){const u=UI[lang];return `<div class="cats">${CATS.map(c=>{const n=ARTICLES.filter(a=>a.cat===c.k).length;
+  return n?`<a class="cat" href="#thema-${c.k}"><h3>${c[lang]}</h3><div>${c.d[lang]}</div><div class="meta">${n.toLocaleString(lang==='fa'?'fa-IR':lang)} ${u.nArt}</div></a>`
+   :`<div class="cat empty"><h3>${c[lang]}</h3><div>${c.d[lang]}</div><div class="meta">${u.soon}</div></div>`}).join('')}</div>`}
+function topicsPage(k){const u=UI[lang],c=CATS.find(x=>x.k===k);
+  app.innerHTML=c?`<section class="wrap page"><a class="back" style="color:var(--coral)" href="#themen">${u.back.replace(/[^←→ ].*/,'')}${u.allT}</a><h1>${c[lang]}</h1><p class="intro">${c.d[lang]}</p>${cardList(ARTICLES.filter(a=>a.cat===k))}</section>`
+  :`<section class="wrap page"><h1>${u.catsT}</h1><p class="intro">${u.catsI}</p>${catGrid()}</section>`}
+function aboutPage(){const u=UI[lang],ab=AUTHOR.about[lang];
+  app.innerHTML=`<section class="wrap page two"><div><h1>${u.navA}</h1><p class="intro">${u.aboutI}</p>
+   ${ab.length?ab.map(p=>`<p>${p}</p>`).join(''):`<p class="ph">${u.ph}</p>`}</div>
+   <div><div class="box info" style="border:1px solid var(--line);border-radius:16px;padding:22px">
+   <div class="byline" style="margin:0 0 16px;padding:0;border:0"><div class="av">${lang==='fa'?'ن':'N'}</div><div><b>${AUTHOR.name[lang]}</b><div class="meta">${u.role}</div></div></div>
+   <p>${u.aboutP[0]}</p><p><a class="btn" href="#kontakt">${u.navC}</a></p></div></div></section>`}
+function contactPage(){const u=UI[lang];
+  const mail=AUTHOR.email?`<a href="mailto:${AUTHOR.email}" dir="ltr">${AUTHOR.email.replace('@',' [at] ')}</a>`:`<i>${u.mailSoon}</i>`;
+  app.innerHTML=`<section class="wrap page two"><div><h1>${u.contactT}</h1><p class="intro">${u.contactI}</p>
+   <div class="info"><dl><dt>${u.mail}</dt><dd>${mail}</dd>
+   ${AUTHOR.instagram?`<dt>${u.insta}</dt><dd><a dir="ltr" href="https://instagram.com/${AUTHOR.instagram}" target="_blank" rel="noopener">@${AUTHOR.instagram}</a></dd>`:''}
+   <dt>${u.uni}</dt><dd>${u.addr}</dd></dl></div></div>
+   <div style="background:var(--plum);border-radius:20px;padding:24px">${helix()}</div></section>`}
+function home(){
+  const u=UI[lang];
+    app.innerHTML=`
+  <section class="hero"><div class="wrap">
+    <div><div class="kicker">${u.kicker}</div><h1>${u.heroT}</h1><p>${u.heroP}</p></div>
+    ${helix()}
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>${u.guideT}</h2>
+    <ol class="guide">${u.guide.map(g=>`<li><b>${g[0]}</b>${g[1]}</li>`).join('')}</ol>
+  </div></section>
+  <section class="band alt"><div class="wrap">
+    <h2>${u.latest}</h2>${cardList(ARTICLES)}
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>${u.topics}</h2>${catGrid()}
+  </div></section>
+  <section class="band alt"><div class="wrap about">
+    <div><h2>${u.aboutT}</h2>${u.aboutP.map(p=>`<p>${p}</p>`).join('')}</div>
+    <div><h2>${u.navA}</h2><p>${AUTHOR.name[lang]} · ${u.role}</p><p><a class="btn" href="#ueber-mich">${u.navA}</a></p></div>
+  </div></section>`;
+}
+function article(a){
+  const u=UI[lang],t=a[lang];
+  const ids=t.body.map((b,i)=>'s'+i);
+  const body=t.body.map((b,i)=>{
+    let h=`<h2 id="${a.id}-${ids[i]}">${b.h}</h2>`;
+    if(b.p&&!b.fig)h+=b.p.map(p=>`<p>${p}</p>`).join('');
+    if(b.steps)h+=`<ol class="steps">${b.steps.map(s=>`<li><div><b>${s[0]}</b>${s[1]}</div></li>`).join('')}</ol>`;
+    if(b.fig)h+=`<figure class="fig">${FIGS[b.fig](lang)}<figcaption>${b.cap||t.cap}</figcaption></figure>`+b.p.map(p=>`<p>${p}</p>`).join('');
+    return h}).join('');
+  const nn=a.notes,pick=v=>v&&typeof v==='object'?v[lang]:v,n={exam:pick(nn.exam),course:pick(nn.course),when:pick(nn.when)},bl=`<i>${u.blank}</i>`;
+  app.innerHTML=`
+  <section class="ahead"><div class="wrap">
+    <div><a class="back" href="#start">${u.back}</a><a class="tag" style="color:#ffb4a3;display:block" href="#thema-${a.cat}">${catName(a.cat)} · ${a.topic[lang].split(' · ').pop()}</a>
+    <h1>${t.title}</h1><p class="lead">${t.lead}</p>
+    <div class="meta">${fmt(a.date,lang)} · ${a.mins.toLocaleString(lang==='fa'?'fa-IR':lang)} ${u.min}</div></div>
+    <div><div class="figbox">${HEROES[a.hero](lang)}</div></div>
+  </div></section>
+  <nav class="toc" aria-label="${u.toc}"><div class="wrap scroll">${t.body.map((b,i)=>`<a href="#${a.id}-${ids[i]}" data-jump>${b.h}</a>`).join('')}<a href="#${a.id}-op" data-jump>${u.opT}</a><a href="#${a.id}-src" data-jump>${u.srcT}</a></div></nav>
+  <article class="wrap">
+    <div>${body}
+      <h2 id="${a.id}-op">${u.opT}</h2>${Array.isArray(t.opinion)?t.opinion.map(p=>`<p>${p}</p>`).join(''):`<p style="color:var(--soft)">${t.opinion}</p>`}
+      <div class="byline"><div class="av">${lang==='fa'?'ن':'N'}</div><div><div class="meta">${u.by}</div><b>${AUTHOR.name[lang]}</b> · <a href="#ueber-mich">${u.role}</a></div></div>
+    </div>
+    <aside>
+      <div class="box note"><h3>${u.noteT}</h3><dl>
+        <dt>${u.exam}</dt><dd>${n.exam||bl}</dd><dt>${u.course}</dt><dd>${n.course||bl}</dd><dt>${u.when}</dt><dd>${n.when||bl}</dd></dl>
+        ${n.exam?'':`<div class="draft">${u.draft}</div>`}</div>
+      <div class="box src" id="${a.id}-src"><h3>${u.srcT}</h3><p dir="ltr" style="text-align:left">${a.ref.text}<br>DOI: ${a.ref.doi}</p>
+        <p><a class="btn" href="${a.ref.url}" target="_blank" rel="noopener">${u.srcBtn}</a></p>
+        <p style="font-size:13.5px;color:var(--soft)">${u.srcNote}</p>
+        ${a.ref.extra?`<p style="font-size:14px"><b>${u.more}:</b></p><p dir="ltr" style="font-size:13.5px;text-align:left">${a.ref.extra}</p>`:''}</div>
+    </aside>
+  </article>`;
+  app.querySelectorAll('[data-jump]').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();document.getElementById(l.getAttribute('href').slice(1))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+}
+function render(){
+  const u=UI[lang],root=document.documentElement;
+  root.lang=lang;root.dir=lang==='fa'?'rtl':'ltr';
+  document.getElementById('brand').textContent=u.brand;
+  document.querySelectorAll('[data-n]').forEach(e=>e.textContent=u[e.dataset.n]);
+  document.getElementById('foot1').textContent=u.foot1;
+  document.getElementById('foot2').textContent=u.foot2;
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  const id=location.hash.slice(1),a=ARTICLES.find(x=>x.id===id);
+  let cur='start';
+  if(a){article(a);document.title=a[lang].title+' · '+u.brand}
+  else if(id==='themen'||id.startsWith('thema-')){cur='themen';topicsPage(id.slice(6));document.title=u.navT+' · '+u.brand}
+  else if(id==='ueber-mich'){cur='ueber-mich';aboutPage();document.title=u.navA+' · '+u.brand}
+  else if(id==='kontakt'){cur='kontakt';contactPage();document.title=u.navC+' · '+u.brand}
+  else{home();document.title=u.brand}
+  document.querySelectorAll('.mainnav a').forEach(l=>l.toggleAttribute('aria-current',l.getAttribute('href')==='#'+cur));
+  document.querySelectorAll('.mainnav a[aria-current]').forEach(l=>l.setAttribute('aria-current','page'));
+}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('bj-lang',lang)}catch(e){}render()}));
+const PAGES=['start','themen','ueber-mich','kontakt'];
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(ARTICLES.some(x=>x.id===id)||PAGES.includes(id)||id.startsWith('thema-')||!id){render();scrollTo(0,0)}});
+render();
+}
+</script>
+</body>
+</html>
