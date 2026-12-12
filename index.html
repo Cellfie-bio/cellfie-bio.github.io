@@ -55,6 +55,10 @@ a.cat:hover{border-color:var(--coral)}
 .ph{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--soft);font-style:italic}
 .info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:0}
 .info dt{font-weight:600}.info dd{margin:0}
+.vote{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px;padding:16px 18px;border-radius:16px;background:var(--lilac)}
+.vote button{min-height:44px;min-width:64px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.vote button[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral)}
+.vote span span,.vote button span{font-size:14px}
 .fb{margin-top:40px}.fb h2{margin-top:0}
 .byline{display:flex;gap:14px;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
 .byline .av{width:48px;height:48px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font:600 20px Newsreader,serif;flex:none}
@@ -148,7 +152,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
 <script>
 {
 const UI={
-de:{brand:'Cellfie',fbT:'Wie fandest du diesen Artikel?',fbI:'Lass ein Like da oder schreib einen Kommentar. Dafür brauchst du ein kostenloses GitHub-Konto.',nav:'Artikel',navT:'Themen',navA:'Über mich',navC:'Kontakt',guideT:'Neu hier? So findest du dich zurecht',guide:[['Thema wählen','Unter „Themen“ sind alle Artikel nach Fachgebiet sortiert.'],['Artikel lesen','Jeder Artikel erklärt ein Paper Schritt für Schritt, mit eigenen Abbildungen.'],['Weiterlesen','Am Ende stehen die vollständige Quelle und meine Meinung.']],catsT:'Alle Themen',catsI:'Die Artikel sind nach den Fachgebieten meines Studiums sortiert. Neue Themen kommen mit jeder Klausur dazu.',soon:'bald',nArt:'Artikel',allT:'Alle Themen',by:'Geschrieben von',role:'Biowissenschaften, Universität Heidelberg',aboutI:'Wer hinter diesem Journal steht.',ph:'Wird bald ergänzt.',contactT:'Kontakt',contactI:'Fragen, Hinweise auf spannende Paper oder Korrekturen? Ich freue mich über Nachrichten.',mail:'E-Mail',uni:'Universität',insta:'Instagram',addr:'Universität Heidelberg<br>Fakultät für Biowissenschaften<br>69120 Heidelberg, Deutschland',mailSoon:'folgt in Kürze',kicker:'Biowissenschaften · Universität Heidelberg',
+de:{brand:'Cellfie',fbT:'Wie fandest du diesen Artikel?',vote:'War dieser Artikel hilfreich?',thx:'Danke für dein Feedback!',fbI:'Lass ein Like da oder schreib einen Kommentar. Dafür brauchst du ein kostenloses GitHub-Konto.',nav:'Artikel',navT:'Themen',navA:'Über mich',navC:'Kontakt',guideT:'Neu hier? So findest du dich zurecht',guide:[['Thema wählen','Unter „Themen“ sind alle Artikel nach Fachgebiet sortiert.'],['Artikel lesen','Jeder Artikel erklärt ein Paper Schritt für Schritt, mit eigenen Abbildungen.'],['Weiterlesen','Am Ende stehen die vollständige Quelle und meine Meinung.']],catsT:'Alle Themen',catsI:'Die Artikel sind nach den Fachgebieten meines Studiums sortiert. Neue Themen kommen mit jeder Klausur dazu.',soon:'bald',nArt:'Artikel',allT:'Alle Themen',by:'Geschrieben von',role:'Biowissenschaften, Universität Heidelberg',aboutI:'Wer hinter diesem Journal steht.',ph:'Wird bald ergänzt.',contactT:'Kontakt',contactI:'Fragen, Hinweise auf spannende Paper oder Korrekturen? Ich freue mich über Nachrichten.',mail:'E-Mail',uni:'Universität',insta:'Instagram',addr:'Universität Heidelberg<br>Fakultät für Biowissenschaften<br>69120 Heidelberg, Deutschland',mailSoon:'folgt in Kürze',kicker:'Biowissenschaften · Universität Heidelberg',
  heroT:'Ein Paper für jedes Prüfungsthema',
  heroP:'Während ich für meine Klausuren lerne, suche ich zu jedem Thema eine spannende Originalarbeit und erkläre sie hier in eigenen Worten: mit neu gezeichneten Abbildungen, vollständiger Quelle, meiner Meinung und dem Ort, an dem mir das Thema im Studium begegnet ist.',
  topics:'Themen',latest:'Artikel',read:'Lesen',min:'Min. Lesezeit',
@@ -159,7 +163,7 @@ de:{brand:'Cellfie',fbT:'Wie fandest du diesen Artikel?',fbI:'Lass ein Like da o
  blank:'wird noch ergänzt',draft:'Entwurf: diese Notizen trage ich selbst ein.',opT:'Meine Meinung',
  srcT:'Quelle',srcBtn:'Originalarbeit öffnen',srcNote:'Zusammenfassung in eigenen Worten. Abbildungen sind eigene, vereinfachte Neuzeichnungen und keine Kopien aus dem Paper.',
  more:'Weiterlesen',foot1:'Alle Zusammenfassungen in eigenen Worten, mit vollständiger Quellenangabe.',foot2:'Deutsch · English · فارسی'},
-en:{brand:'Cellfie',fbT:'What did you think of this article?',fbI:'Leave a reaction or write a comment. You need a free GitHub account for this.',nav:'Articles',navT:'Topics',navA:'About me',navC:'Contact',guideT:'New here? How to find your way',guide:[['Pick a topic','Under “Topics” all articles are sorted by field.'],['Read an article','Each article explains one paper step by step, with my own figures.'],['Go further','At the end you find the full source and my opinion.']],catsT:'All topics',catsI:'Articles are sorted by the fields of my degree. New topics arrive with every exam.',soon:'soon',nArt:'articles',allT:'All topics',by:'Written by',role:'Biosciences, Heidelberg University',aboutI:'Who is behind this journal.',ph:'Coming soon.',contactT:'Contact',contactI:'Questions, tips on exciting papers or corrections? I am happy to hear from you.',mail:'Email',uni:'University',insta:'Instagram',addr:'Heidelberg University<br>Faculty of Biosciences<br>69120 Heidelberg, Germany',mailSoon:'coming soon',kicker:'Biosciences · Heidelberg University',
+en:{brand:'Cellfie',fbT:'What did you think of this article?',vote:'Was this article helpful?',thx:'Thanks for your feedback!',fbI:'Leave a reaction or write a comment. You need a free GitHub account for this.',nav:'Articles',navT:'Topics',navA:'About me',navC:'Contact',guideT:'New here? How to find your way',guide:[['Pick a topic','Under “Topics” all articles are sorted by field.'],['Read an article','Each article explains one paper step by step, with my own figures.'],['Go further','At the end you find the full source and my opinion.']],catsT:'All topics',catsI:'Articles are sorted by the fields of my degree. New topics arrive with every exam.',soon:'soon',nArt:'articles',allT:'All topics',by:'Written by',role:'Biosciences, Heidelberg University',aboutI:'Who is behind this journal.',ph:'Coming soon.',contactT:'Contact',contactI:'Questions, tips on exciting papers or corrections? I am happy to hear from you.',mail:'Email',uni:'University',insta:'Instagram',addr:'Heidelberg University<br>Faculty of Biosciences<br>69120 Heidelberg, Germany',mailSoon:'coming soon',kicker:'Biosciences · Heidelberg University',
  heroT:'One paper for every exam topic',
  heroP:'While I study for my exams, I pick one exciting original paper for each topic and explain it here in my own words: with redrawn figures, the full source, my own opinion and where the topic came up in my studies.',
  topics:'Topics',latest:'Articles',read:'Read',min:'min read',
@@ -170,7 +174,7 @@ en:{brand:'Cellfie',fbT:'What did you think of this article?',fbI:'Leave a react
  blank:'to be added',draft:'Draft: I fill in these notes myself.',opT:'My opinion',
  srcT:'Source',srcBtn:'Open the original paper',srcNote:'Summary in my own words. Figures are my own simplified redrawings, not copies from the paper.',
  more:'Further reading',foot1:'All summaries in my own words, with full citations.',foot2:'Deutsch · English · فارسی'},
-fa:{brand:'Cellfie',fbT:'نظرت درباره‌ی این مقاله چیست؟',fbI:'لایک کن یا نظرت را بنویس. برای این کار یک حساب رایگان GitHub لازم است.',nav:'مقاله‌ها',navT:'مباحث',navA:'درباره‌ی من',navC:'تماس',guideT:'تازه آمده‌اید؟ این‌طوری راهتان را پیدا کنید',guide:[['یک مبحث انتخاب کنید','در بخش «مباحث» همه‌ی مقاله‌ها بر اساس رشته مرتب شده‌اند.'],['مقاله را بخوانید','هر مقاله یک پژوهش را قدم‌به‌قدم و با شکل‌های خودم توضیح می‌دهد.'],['بیشتر بدانید','در پایان، منبع کامل و نظر من آمده است.']],catsT:'همه‌ی مباحث',catsI:'مقاله‌ها بر اساس درس‌های رشته‌ام مرتب شده‌اند. با هر امتحان مبحث‌های تازه اضافه می‌شود.',soon:'به‌زودی',nArt:'مقاله',allT:'همه‌ی مباحث',by:'نوشته‌ی',role:'علوم زیستی، دانشگاه هایدلبرگ',aboutI:'چه کسی پشت این ژورنال است.',ph:'به‌زودی اضافه می‌شود.',contactT:'تماس',contactI:'سؤال، پیشنهاد یک مقاله‌ی جالب یا اصلاحی دارید؟ خوشحال می‌شوم پیام بدهید.',mail:'ایمیل',uni:'دانشگاه',insta:'اینستاگرام',addr:'دانشگاه هایدلبرگ<br>دانشکده‌ی علوم زیستی<br>۶۹۱۲۰ هایدلبرگ، آلمان',mailSoon:'به‌زودی',kicker:'علوم زیستی · دانشگاه هایدلبرگ',
+fa:{brand:'Cellfie',fbT:'نظرت درباره‌ی این مقاله چیست؟',vote:'این مقاله برایت مفید بود؟',thx:'ممنون از نظرت!',fbI:'لایک کن یا نظرت را بنویس. برای این کار یک حساب رایگان GitHub لازم است.',nav:'مقاله‌ها',navT:'مباحث',navA:'درباره‌ی من',navC:'تماس',guideT:'تازه آمده‌اید؟ این‌طوری راهتان را پیدا کنید',guide:[['یک مبحث انتخاب کنید','در بخش «مباحث» همه‌ی مقاله‌ها بر اساس رشته مرتب شده‌اند.'],['مقاله را بخوانید','هر مقاله یک پژوهش را قدم‌به‌قدم و با شکل‌های خودم توضیح می‌دهد.'],['بیشتر بدانید','در پایان، منبع کامل و نظر من آمده است.']],catsT:'همه‌ی مباحث',catsI:'مقاله‌ها بر اساس درس‌های رشته‌ام مرتب شده‌اند. با هر امتحان مبحث‌های تازه اضافه می‌شود.',soon:'به‌زودی',nArt:'مقاله',allT:'همه‌ی مباحث',by:'نوشته‌ی',role:'علوم زیستی، دانشگاه هایدلبرگ',aboutI:'چه کسی پشت این ژورنال است.',ph:'به‌زودی اضافه می‌شود.',contactT:'تماس',contactI:'سؤال، پیشنهاد یک مقاله‌ی جالب یا اصلاحی دارید؟ خوشحال می‌شوم پیام بدهید.',mail:'ایمیل',uni:'دانشگاه',insta:'اینستاگرام',addr:'دانشگاه هایدلبرگ<br>دانشکده‌ی علوم زیستی<br>۶۹۱۲۰ هایدلبرگ، آلمان',mailSoon:'به‌زودی',kicker:'علوم زیستی · دانشگاه هایدلبرگ',
  heroT:'برای هر مبحث امتحان، یک مقاله',
  heroP:'همزمان با درس خواندن برای امتحان‌هایم، برای هر مبحث یک مقاله‌ی پژوهشی جالب پیدا می‌کنم و اینجا با زبان خودم توضیحش می‌دهم: با شکل‌هایی که از نو کشیده شده‌اند، منبع کامل، نظر شخصی‌ام و اینکه در کدام درس یا امتحان به آن برخوردم.',
  topics:'مباحث',latest:'مقاله‌ها',read:'خواندن',min:'دقیقه مطالعه',
@@ -377,41 +381,19 @@ function tube(x,y,bands,f){ // bands: list of positions 0=light(top)..1=heavy(bo
   return s;
 }
 function modelsFig(L){
-  const f=FIG[L],rtl=L==='fa',W=640;
-  const H='#2b1240',Lc='#ff8a70',HY='#8a4fc4';
-  const rows=[
-   {n:f.semi,g1:[['H','L'],['H','L']],g2:[['H','L'],['L','L'],['H','L'],['L','L']],t1:[[.5,HY]],t2:[[.5,HY],[0,Lc]],ok:true},
-   {n:f.cons,g1:[['H','H'],['L','L']],g2:[['H','H'],['L','L'],['L','L'],['L','L']],t1:[[1,H],[0,Lc]],t2:[[1,H],[0,Lc]],ok:false},
-   {n:f.disp,g1:[['M','M'],['M','M']],g2:[['M','L'],['L','M'],['M','L'],['L','M']],t1:[[.5,HY]],t2:[[.25,HY]],ok:false}];
-  const X=v=>rtl?W-v:v, anchor=rtl?'end':'start';
-  let s=`<svg viewBox="0 0 ${W} 520" style="--h:${H};--l:${Lc}" font-family="${rtl?'Vazirmatn,Tahoma':'Inter,system-ui'},sans-serif" role="img" aria-label="${f.model}">`;
-  // column heads
-  const cx=[150,330,480,570];
-  const heads=[f.g1+' · '+f.mol,f.g2+' · '+f.mol,f.g1,f.g2];
-  s+=`<text x="${X(12)}" y="22" font-size="13" font-weight="700" fill="#5d4f68" text-anchor="${anchor}">${f.model}</text>`;
-  heads.forEach((h,i)=>{s+=`<text x="${X(cx[i]+(i<2?20:17))}" y="22" font-size="12" fill="#5d4f68" text-anchor="middle">${i<2?h:''}</text>`});
-  s+=`<text x="${X(525)}" y="22" font-size="12" fill="#5d4f68" text-anchor="middle">${f.band}</text>`;
-  s+=`<text x="${X(497)}" y="40" font-size="11" fill="#5d4f68" text-anchor="middle">${f.g1}</text><text x="${X(587)}" y="40" font-size="11" fill="#5d4f68" text-anchor="middle">${f.g2}</text>`;
-  rows.concat([{n:f.obs,obs:true,t1:[[.5,HY]],t2:[[.5,HY],[0,Lc]],ok:true}]).forEach((r,i)=>{
-    const y=56+i*114;
-    s+=`<rect x="4" y="${y-6}" width="${W-8}" height="108" rx="12" fill="${r.obs?'#fff1ec':(i%2?'#ffffff':'#faf6fd')}" stroke="${r.obs?'#ff5d3d':'none'}"/>`;
-    s+=`<text x="${X(16)}" y="${y+40}" font-size="15" font-weight="700" fill="#1d1026" text-anchor="${anchor}">${r.n}</text>`;
-    s+=`<text x="${X(16)}" y="${y+62}" font-size="18" font-weight="700" fill="${r.ok?'#1f9d55':'#d63a1d'}" text-anchor="${anchor}">${r.ok?'✓':'✗'}</text>`;
-    if(r.g1){
-      // draw molecules (mirror position for RTL)
-      const place=(list,x0,cols)=>list.forEach((m,k)=>{const xx=x0+(k%cols)*66,yy=y+14+Math.floor(k/cols)*40;const px=rtl?W-xx-58:xx;s+=mol(px,yy,m[0],m[1])});
-      place(r.g1,140,1);place(r.g2,250,2);
-    }else{
-      s+=`<text x="${X(250)}" y="${y+52}" font-size="13" fill="#5d4f68" text-anchor="${anchor}">Meselson &amp; Stahl, 1958</text>`;
-    }
-    s+=tube(rtl?W-480-34:480,y,r.t1)+tube(rtl?W-570-34:570,y,r.t2);
-  });
-  // legend
-  const ly=510;
-  const leg=[[H,f.heavy],[Lc,f.light],[HY,f.hyb]];
-  leg.forEach((l,i)=>{const lx=16+i*170;s+=`<rect x="${rtl?W-lx-22:lx}" y="${ly-9}" width="22" height="8" rx="4" fill="${l[0]}"/><text x="${rtl?W-lx-30:lx+30}" y="${ly}" font-size="12.5" fill="#1d1026" text-anchor="${anchor}">${l[1]}</text>`});
-  s+=`<text x="${X(W-12)}" y="${ly}" font-size="11" fill="#5d4f68" text-anchor="${rtl?'start':'end'}">↑ ${f.top} · ↓ ${f.bot}</text>`;
-  return s+'</svg>';
+  const f=FIG[L],H='#2b1240',Lc='#ff8a70',HY='#8a4fc4';
+  const tb=b=>`<svg viewBox="0 0 34 96" style="width:34px;height:96px;display:block" aria-hidden="true"><rect x=".5" y=".5" width="33" height="95" rx="12" fill="#f6f1fa" stroke="#b9a8c9"/>${b.map(([p,c])=>`<rect x="4" y="${14+p*62}" width="26" height="7" rx="2" fill="${c}"/>`).join('')}</svg>`;
+  const rows=[[f.semi,[[.5,HY]],[[.5,HY],[0,Lc]],1],[f.cons,[[1,H],[0,Lc]],[[1,H],[0,Lc]],0],[f.disp,[[.5,HY]],[[.25,HY]],0],[f.obs+' (1958)',[[.5,HY]],[[.5,HY],[0,Lc]],2]];
+  const cell='display:grid;place-items:center';
+  return `<div style="font-size:14px;color:#1d1026">
+  <div style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:6px;align-items:center;font-weight:600;color:#5d4f68;margin-bottom:6px">
+   <span>${f.model}</span><span style="text-align:center">${f.g0}</span><span style="text-align:center">${f.g1}</span><span style="text-align:center">${f.g2}</span></div>
+  ${rows.map(r=>`<div style="display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:6px;align-items:center;padding:8px 6px;border-radius:12px;margin-bottom:6px;background:${r[3]===2?'#fff1ec':'#faf6fd'};${r[3]===2?'outline:2px solid #ff5d3d':''}">
+   <span style="font-weight:700">${r[3]===1?'<span style="color:#1f9d55">✓</span>':r[3]===0?'<span style="color:#d63a1d">✗</span>':'👁'} ${r[0]}</span>
+   <span style="${cell}">${tb([[1,H]])}</span><span style="${cell}">${tb(r[1])}</span><span style="${cell}">${tb(r[2])}</span></div>`).join('')}
+  <div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px">
+   ${[[H,f.heavy],[HY,f.hyb],[Lc,f.light]].map(k=>`<span><i style="display:inline-block;width:20px;height:8px;border-radius:4px;background:${k[0]};vertical-align:middle;margin-inline-end:6px"></i>${k[1]}</span>`).join('')}
+   <span style="color:#5d4f68">↑ ${f.top} · ↓ ${f.bot}</span></div></div>`;
 }
 function tubesHero(L){ // compact hero figure: tubes at 0,1,2 generations
   const f=FIG[L],H='#2b1240',Lc='#ff8a70',HY='#8a4fc4',rtl=L==='fa';
@@ -536,6 +518,7 @@ function article(a){
     <div>${body}
       <h2 id="${a.id}-op">${u.opT}</h2>${Array.isArray(t.opinion)?t.opinion.map(p=>`<p>${p}</p>`).join(''):`<p style="color:var(--soft)">${t.opinion}</p>`}
       <div class="byline"><div class="av">${lang==='fa'?'ن':'N'}</div><div><div class="meta">${u.by}</div><b>${AUTHOR.name[lang]}</b> · <a href="#ueber-mich">${u.role}</a></div></div>
+      ${STATS.goatcounter?`<div class="vote" data-id="${a.id}"><b>${u.vote}</b> <button data-v="like" aria-label="Like">👍 <span></span></button><button data-v="dislike" aria-label="Dislike">👎 <span></span></button><span class="thx" hidden>${u.thx}</span></div>`:''}
       ${GISCUS.categoryId?`<section class="fb"><h2>${u.fbT}</h2><p style="color:var(--soft)">${u.fbI}</p><div id="giscus"></div></section>`:''}
     </div>
     <aside>
@@ -550,6 +533,12 @@ function article(a){
   </article>`;
   app.querySelectorAll('[data-jump]').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();document.getElementById(l.getAttribute('href').slice(1))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
 }
+function mountVote(a){const box=document.querySelector('.vote');if(!box)return;const key='cf-vote-'+a.id;let mine=null;try{mine=localStorage.getItem(key)}catch(e){}
+  const btns=box.querySelectorAll('button');const mark=()=>btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mine));mark();
+  btns.forEach(b=>{const path='/vote/'+a.id+'/'+b.dataset.v;
+    fetch('https://'+STATS.goatcounter+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count)b.querySelector('span').textContent=String(j.count)}).catch(()=>{});
+    b.addEventListener('click',()=>{if(mine)return;mine=b.dataset.v;try{localStorage.setItem(key,mine)}catch(e){}mark();box.querySelector('.thx').hidden=false;
+      const go=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title:'vote '+mine+' '+a.id,event:true});go()})})}
 function mountGiscus(a){const box=document.getElementById('giscus');if(!box)return;
   const sc=document.createElement('script');sc.src='https://giscus.app/client.js';sc.async=true;sc.crossOrigin='anonymous';
   const o={repo:GISCUS.repo,'repo-id':GISCUS.repoId,category:GISCUS.category,'category-id':GISCUS.categoryId,mapping:'specific',term:a.id,strict:'1','reactions-enabled':'1','emit-metadata':'0','input-position':'top',theme:'preferred_color_scheme',lang:lang,loading:'lazy'};
@@ -568,7 +557,7 @@ function render(){
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   const id=location.hash.slice(1),a=ARTICLES.find(x=>x.id===id);
   let cur='start';
-  if(a){article(a);document.title=a[lang].title+' · '+u.brand;mountGiscus(a)}
+  if(a){article(a);document.title=a[lang].title+' · '+u.brand;mountGiscus(a);mountVote(a)}
   else if(id==='themen'||id.startsWith('thema-')){cur='themen';topicsPage(id.slice(6));document.title=u.navT+' · '+u.brand}
   else if(id==='ueber-mich'){cur='ueber-mich';aboutPage();document.title=u.navA+' · '+u.brand}
   else if(id==='kontakt'){cur='kontakt';contactPage();document.title=u.navC+' · '+u.brand}
