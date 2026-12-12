@@ -55,6 +55,7 @@ a.cat:hover{border-color:var(--coral)}
 .ph{border:2px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--soft);font-style:italic}
 .info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:0}
 .info dt{font-weight:600}.info dd{margin:0}
+.fb{margin-top:40px}.fb h2{margin-top:0}
 .byline{display:flex;gap:14px;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
 .byline .av{width:48px;height:48px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font:600 20px Newsreader,serif;flex:none}
 :root[data-theme=dark] .byline .av{background:var(--coral)}
@@ -147,7 +148,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 28px;justif
 <script>
 {
 const UI={
-de:{brand:'Cellfie',nav:'Artikel',navT:'Themen',navA:'Über mich',navC:'Kontakt',guideT:'Neu hier? So findest du dich zurecht',guide:[['Thema wählen','Unter „Themen“ sind alle Artikel nach Fachgebiet sortiert.'],['Artikel lesen','Jeder Artikel erklärt ein Paper Schritt für Schritt, mit eigenen Abbildungen.'],['Weiterlesen','Am Ende stehen die vollständige Quelle und meine Meinung.']],catsT:'Alle Themen',catsI:'Die Artikel sind nach den Fachgebieten meines Studiums sortiert. Neue Themen kommen mit jeder Klausur dazu.',soon:'bald',nArt:'Artikel',allT:'Alle Themen',by:'Geschrieben von',role:'Biowissenschaften, Universität Heidelberg',aboutI:'Wer hinter diesem Journal steht.',ph:'Wird bald ergänzt.',contactT:'Kontakt',contactI:'Fragen, Hinweise auf spannende Paper oder Korrekturen? Ich freue mich über Nachrichten.',mail:'E-Mail',uni:'Universität',insta:'Instagram',addr:'Universität Heidelberg<br>Fakultät für Biowissenschaften<br>69120 Heidelberg, Deutschland',mailSoon:'folgt in Kürze',kicker:'Biowissenschaften · Universität Heidelberg',
+de:{brand:'Cellfie',fbT:'Wie fandest du diesen Artikel?',fbI:'Lass ein Like da oder schreib einen Kommentar. Dafür brauchst du ein kostenloses GitHub-Konto.',nav:'Artikel',navT:'Themen',navA:'Über mich',navC:'Kontakt',guideT:'Neu hier? So findest du dich zurecht',guide:[['Thema wählen','Unter „Themen“ sind alle Artikel nach Fachgebiet sortiert.'],['Artikel lesen','Jeder Artikel erklärt ein Paper Schritt für Schritt, mit eigenen Abbildungen.'],['Weiterlesen','Am Ende stehen die vollständige Quelle und meine Meinung.']],catsT:'Alle Themen',catsI:'Die Artikel sind nach den Fachgebieten meines Studiums sortiert. Neue Themen kommen mit jeder Klausur dazu.',soon:'bald',nArt:'Artikel',allT:'Alle Themen',by:'Geschrieben von',role:'Biowissenschaften, Universität Heidelberg',aboutI:'Wer hinter diesem Journal steht.',ph:'Wird bald ergänzt.',contactT:'Kontakt',contactI:'Fragen, Hinweise auf spannende Paper oder Korrekturen? Ich freue mich über Nachrichten.',mail:'E-Mail',uni:'Universität',insta:'Instagram',addr:'Universität Heidelberg<br>Fakultät für Biowissenschaften<br>69120 Heidelberg, Deutschland',mailSoon:'folgt in Kürze',kicker:'Biowissenschaften · Universität Heidelberg',
  heroT:'Ein Paper für jedes Prüfungsthema',
  heroP:'Während ich für meine Klausuren lerne, suche ich zu jedem Thema eine spannende Originalarbeit und erkläre sie hier in eigenen Worten: mit neu gezeichneten Abbildungen, vollständiger Quelle, meiner Meinung und dem Ort, an dem mir das Thema im Studium begegnet ist.',
  topics:'Themen',latest:'Artikel',read:'Lesen',min:'Min. Lesezeit',
@@ -158,7 +159,7 @@ de:{brand:'Cellfie',nav:'Artikel',navT:'Themen',navA:'Über mich',navC:'Kontakt'
  blank:'wird noch ergänzt',draft:'Entwurf: diese Notizen trage ich selbst ein.',opT:'Meine Meinung',
  srcT:'Quelle',srcBtn:'Originalarbeit öffnen',srcNote:'Zusammenfassung in eigenen Worten. Abbildungen sind eigene, vereinfachte Neuzeichnungen und keine Kopien aus dem Paper.',
  more:'Weiterlesen',foot1:'Alle Zusammenfassungen in eigenen Worten, mit vollständiger Quellenangabe.',foot2:'Deutsch · English · فارسی'},
-en:{brand:'Cellfie',nav:'Articles',navT:'Topics',navA:'About me',navC:'Contact',guideT:'New here? How to find your way',guide:[['Pick a topic','Under “Topics” all articles are sorted by field.'],['Read an article','Each article explains one paper step by step, with my own figures.'],['Go further','At the end you find the full source and my opinion.']],catsT:'All topics',catsI:'Articles are sorted by the fields of my degree. New topics arrive with every exam.',soon:'soon',nArt:'articles',allT:'All topics',by:'Written by',role:'Biosciences, Heidelberg University',aboutI:'Who is behind this journal.',ph:'Coming soon.',contactT:'Contact',contactI:'Questions, tips on exciting papers or corrections? I am happy to hear from you.',mail:'Email',uni:'University',insta:'Instagram',addr:'Heidelberg University<br>Faculty of Biosciences<br>69120 Heidelberg, Germany',mailSoon:'coming soon',kicker:'Biosciences · Heidelberg University',
+en:{brand:'Cellfie',fbT:'What did you think of this article?',fbI:'Leave a reaction or write a comment. You need a free GitHub account for this.',nav:'Articles',navT:'Topics',navA:'About me',navC:'Contact',guideT:'New here? How to find your way',guide:[['Pick a topic','Under “Topics” all articles are sorted by field.'],['Read an article','Each article explains one paper step by step, with my own figures.'],['Go further','At the end you find the full source and my opinion.']],catsT:'All topics',catsI:'Articles are sorted by the fields of my degree. New topics arrive with every exam.',soon:'soon',nArt:'articles',allT:'All topics',by:'Written by',role:'Biosciences, Heidelberg University',aboutI:'Who is behind this journal.',ph:'Coming soon.',contactT:'Contact',contactI:'Questions, tips on exciting papers or corrections? I am happy to hear from you.',mail:'Email',uni:'University',insta:'Instagram',addr:'Heidelberg University<br>Faculty of Biosciences<br>69120 Heidelberg, Germany',mailSoon:'coming soon',kicker:'Biosciences · Heidelberg University',
  heroT:'One paper for every exam topic',
  heroP:'While I study for my exams, I pick one exciting original paper for each topic and explain it here in my own words: with redrawn figures, the full source, my own opinion and where the topic came up in my studies.',
  topics:'Topics',latest:'Articles',read:'Read',min:'min read',
@@ -169,7 +170,7 @@ en:{brand:'Cellfie',nav:'Articles',navT:'Topics',navA:'About me',navC:'Contact',
  blank:'to be added',draft:'Draft: I fill in these notes myself.',opT:'My opinion',
  srcT:'Source',srcBtn:'Open the original paper',srcNote:'Summary in my own words. Figures are my own simplified redrawings, not copies from the paper.',
  more:'Further reading',foot1:'All summaries in my own words, with full citations.',foot2:'Deutsch · English · فارسی'},
-fa:{brand:'Cellfie',nav:'مقاله‌ها',navT:'مباحث',navA:'درباره‌ی من',navC:'تماس',guideT:'تازه آمده‌اید؟ این‌طوری راهتان را پیدا کنید',guide:[['یک مبحث انتخاب کنید','در بخش «مباحث» همه‌ی مقاله‌ها بر اساس رشته مرتب شده‌اند.'],['مقاله را بخوانید','هر مقاله یک پژوهش را قدم‌به‌قدم و با شکل‌های خودم توضیح می‌دهد.'],['بیشتر بدانید','در پایان، منبع کامل و نظر من آمده است.']],catsT:'همه‌ی مباحث',catsI:'مقاله‌ها بر اساس درس‌های رشته‌ام مرتب شده‌اند. با هر امتحان مبحث‌های تازه اضافه می‌شود.',soon:'به‌زودی',nArt:'مقاله',allT:'همه‌ی مباحث',by:'نوشته‌ی',role:'علوم زیستی، دانشگاه هایدلبرگ',aboutI:'چه کسی پشت این ژورنال است.',ph:'به‌زودی اضافه می‌شود.',contactT:'تماس',contactI:'سؤال، پیشنهاد یک مقاله‌ی جالب یا اصلاحی دارید؟ خوشحال می‌شوم پیام بدهید.',mail:'ایمیل',uni:'دانشگاه',insta:'اینستاگرام',addr:'دانشگاه هایدلبرگ<br>دانشکده‌ی علوم زیستی<br>۶۹۱۲۰ هایدلبرگ، آلمان',mailSoon:'به‌زودی',kicker:'علوم زیستی · دانشگاه هایدلبرگ',
+fa:{brand:'Cellfie',fbT:'نظرت درباره‌ی این مقاله چیست؟',fbI:'لایک کن یا نظرت را بنویس. برای این کار یک حساب رایگان GitHub لازم است.',nav:'مقاله‌ها',navT:'مباحث',navA:'درباره‌ی من',navC:'تماس',guideT:'تازه آمده‌اید؟ این‌طوری راهتان را پیدا کنید',guide:[['یک مبحث انتخاب کنید','در بخش «مباحث» همه‌ی مقاله‌ها بر اساس رشته مرتب شده‌اند.'],['مقاله را بخوانید','هر مقاله یک پژوهش را قدم‌به‌قدم و با شکل‌های خودم توضیح می‌دهد.'],['بیشتر بدانید','در پایان، منبع کامل و نظر من آمده است.']],catsT:'همه‌ی مباحث',catsI:'مقاله‌ها بر اساس درس‌های رشته‌ام مرتب شده‌اند. با هر امتحان مبحث‌های تازه اضافه می‌شود.',soon:'به‌زودی',nArt:'مقاله',allT:'همه‌ی مباحث',by:'نوشته‌ی',role:'علوم زیستی، دانشگاه هایدلبرگ',aboutI:'چه کسی پشت این ژورنال است.',ph:'به‌زودی اضافه می‌شود.',contactT:'تماس',contactI:'سؤال، پیشنهاد یک مقاله‌ی جالب یا اصلاحی دارید؟ خوشحال می‌شوم پیام بدهید.',mail:'ایمیل',uni:'دانشگاه',insta:'اینستاگرام',addr:'دانشگاه هایدلبرگ<br>دانشکده‌ی علوم زیستی<br>۶۹۱۲۰ هایدلبرگ، آلمان',mailSoon:'به‌زودی',kicker:'علوم زیستی · دانشگاه هایدلبرگ',
  heroT:'برای هر مبحث امتحان، یک مقاله',
  heroP:'همزمان با درس خواندن برای امتحان‌هایم، برای هر مبحث یک مقاله‌ی پژوهشی جالب پیدا می‌کنم و اینجا با زبان خودم توضیحش می‌دهم: با شکل‌هایی که از نو کشیده شده‌اند، منبع کامل، نظر شخصی‌ام و اینکه در کدام درس یا امتحان به آن برخوردم.',
  topics:'مباحث',latest:'مقاله‌ها',read:'خواندن',min:'دقیقه مطالعه',
@@ -209,6 +210,9 @@ const AUTHOR={name:{de:'Negar Cheraghsahar',en:'Negar Cheraghsahar',fa:'نگار
  fa:['سلام، من نگار هستم. از ایران آمده‌ام، حدود سه سال است که در آلمان زندگی می‌کنم و در <b>دانشگاه هایدلبرگ رشته‌ی علوم زیستی (Biowissenschaften)</b> را به زبان آلمانی می‌خوانم.',
   'عاشق زیست‌شناسی هستم و بیشتر از همه <b>ژنتیک</b> هیجان‌زده‌ام می‌کند. به نظرم با ژنتیک می‌شود تقریباً همه‌چیز را تغییر داد: اینکه بیماری‌ها را چطور می‌فهمیم، زندگی را چطور پژوهش می‌کنیم و در آینده چطور زندگی خواهیم کرد.',
   'Cellfie پروژه‌ی درسی من است: برای هر مبحث امتحان یک مقاله‌ی جالب پیدا می‌کنم و با کلمات خودم توضیحش می‌دهم، به آلمانی، انگلیسی و فارسی، تا آدم‌ها در آلمان، در ایران و هر جای دیگر بتوانند آن را بخوانند.']}};
+/* ===== VISITOR STATS + COMMENTS (fill in once set up) ===== */
+const STATS={goatcounter:''};            // e.g. 'cellfie' -> cellfie.goatcounter.com
+const GISCUS={repo:'cellfie-bio/cellfie-bio.github.io',repoId:'',category:'',categoryId:''};
 /* ===== ARTICLES: add a new object here for every new paper ===== */
 const ARTICLES=[{
  id:'one-microscopy',cat:'mikroskopie',date:'2026-12-12',mins:13,hero:'expand',
@@ -532,6 +536,7 @@ function article(a){
     <div>${body}
       <h2 id="${a.id}-op">${u.opT}</h2>${Array.isArray(t.opinion)?t.opinion.map(p=>`<p>${p}</p>`).join(''):`<p style="color:var(--soft)">${t.opinion}</p>`}
       <div class="byline"><div class="av">${lang==='fa'?'ن':'N'}</div><div><div class="meta">${u.by}</div><b>${AUTHOR.name[lang]}</b> · <a href="#ueber-mich">${u.role}</a></div></div>
+      ${GISCUS.categoryId?`<section class="fb"><h2>${u.fbT}</h2><p style="color:var(--soft)">${u.fbI}</p><div id="giscus"></div></section>`:''}
     </div>
     <aside>
       <div class="box note"><h3>${u.noteT}</h3><dl>
@@ -545,6 +550,14 @@ function article(a){
   </article>`;
   app.querySelectorAll('[data-jump]').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();document.getElementById(l.getAttribute('href').slice(1))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
 }
+function mountGiscus(a){const box=document.getElementById('giscus');if(!box)return;
+  const sc=document.createElement('script');sc.src='https://giscus.app/client.js';sc.async=true;sc.crossOrigin='anonymous';
+  const o={repo:GISCUS.repo,'repo-id':GISCUS.repoId,category:GISCUS.category,'category-id':GISCUS.categoryId,mapping:'specific',term:a.id,strict:'1','reactions-enabled':'1','emit-metadata':'0','input-position':'top',theme:'preferred_color_scheme',lang:lang,loading:'lazy'};
+  for(const k in o)sc.setAttribute('data-'+k,o[k]);box.appendChild(sc)}
+function countView(){if(!STATS.goatcounter)return;const path='/'+(location.hash.slice(1)||'start');
+  const go=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title:document.title});
+  if(!window.__gc){window.__gc=1;window.goatcounter={no_onload:true};const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';
+    g.dataset.goatcounter='https://'+STATS.goatcounter+'.goatcounter.com/count';g.onload=go;document.head.appendChild(g)}else go()}
 function render(){
   const u=UI[lang],root=document.documentElement;
   root.lang=lang;root.dir=lang==='fa'?'rtl':'ltr';
@@ -555,7 +568,7 @@ function render(){
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
   const id=location.hash.slice(1),a=ARTICLES.find(x=>x.id===id);
   let cur='start';
-  if(a){article(a);document.title=a[lang].title+' · '+u.brand}
+  if(a){article(a);document.title=a[lang].title+' · '+u.brand;mountGiscus(a)}
   else if(id==='themen'||id.startsWith('thema-')){cur='themen';topicsPage(id.slice(6));document.title=u.navT+' · '+u.brand}
   else if(id==='ueber-mich'){cur='ueber-mich';aboutPage();document.title=u.navA+' · '+u.brand}
   else if(id==='kontakt'){cur='kontakt';contactPage();document.title=u.navC+' · '+u.brand}
@@ -565,8 +578,8 @@ function render(){
 }
 document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;try{localStorage.setItem('bj-lang',lang)}catch(e){}render()}));
 const PAGES=['start','themen','ueber-mich','kontakt'];
-addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(ARTICLES.some(x=>x.id===id)||PAGES.includes(id)||id.startsWith('thema-')||!id){render();scrollTo(0,0)}});
-render();
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(ARTICLES.some(x=>x.id===id)||PAGES.includes(id)||id.startsWith('thema-')||!id){render();scrollTo(0,0);countView()}});
+render();countView();
 }
 </script>
 </body>
